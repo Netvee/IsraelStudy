@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "jerusalem",
+    "name": "ירושלים",
+    "category": "city",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 1,
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "description": "בירת ישראל והעיר הקדושה ליהדות, שדוד המלך הפך לבירת ממלכתו לפני כ-3,000 שנה. העיר שוכנת על רכס הרי יהודה, בגובה של כ-800 מטר, על קו פרשת המים."
+  },
+  {
+    "id": "tel-aviv",
+    "name": "תל אביב-יפו",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "description": "נוסדה ב-1909 כשכונה עברית ראשונה מחוץ ליפו, והפכה למרכז הכלכלי והתרבותי של ישראל. ב'עיר הלבנה' אלפי מבנים בסגנון הבאוהאוס, שהוכרזו כאתר מורשת עולמית."
+  },
+  {
+    "id": "haifa",
+    "name": "חיפה",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 32.794,
+    "lng": 34.9896,
+    "description": "עיר נמל השוכנת על מורדות הכרמל ולחופי מפרץ חיפה. ידועה בגנים הבהאיים המדורגים, בטכניון ובדו-קיום בין יהודים לערבים."
+  },
+  {
+    "id": "beer-sheva",
+    "name": "באר שבע",
+    "category": "city",
+    "region": "negev-arava",
+    "difficulty": 1,
+    "lat": 31.252,
+    "lng": 34.7915,
+    "description": "'בירת הנגב' – העיר שבה כרתו אברהם ואבימלך ברית על הבאר. כיום מרכז אוניברסיטאי, רפואי ותעשייתי של דרום הארץ."
+  },
+  {
+    "id": "eilat",
+    "name": "אילת",
+    "category": "city",
+    "region": "negev-arava",
+    "difficulty": 1,
+    "lat": 29.5577,
+    "lng": 34.9519,
+    "description": "העיר הדרומית בישראל, לחופי מפרץ אילת שבים סוף. מפורסמת בשוניות האלמוגים ובצלילה, וב'דגל הדיו' שהונף בה בסוף מלחמת העצמאות."
+  },
+  {
+    "id": "tiberias",
+    "name": "טבריה",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.7922,
+    "lng": 35.5312,
+    "description": "נוסדה בידי הורדוס אנטיפס על חוף הכנרת, והיא אחת מארבע ערי הקודש. בה נחתם התלמוד הירושלמי ובה קבור הרמב״ם."
+  },
+  {
+    "id": "safed",
+    "name": "צפת",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.9646,
+    "lng": 35.496,
+    "description": "העיר הגבוהה בישראל (כ-900 מ') ואחת מארבע ערי הקודש. במאה ה-16 הייתה מרכז הקבלה – כאן פעלו האר״י ורבי יוסף קארו, מחבר השולחן ערוך."
+  },
+  {
+    "id": "nazareth",
+    "name": "נצרת",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.6996,
+    "lng": 35.3035,
+    "description": "העיר הערבית הגדולה בישראל, בהרי הגליל התחתון. לפי המסורת הנוצרית זו עיר ילדותו של ישו, ובה כנסיית הבשורה – הגדולה במזרח התיכון."
+  },
+  {
+    "id": "acre",
+    "name": "עכו",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.9281,
+    "lng": 35.0764,
+    "description": "עיר נמל עתיקה בצפון מפרץ חיפה, שהייתה בירת הממלכה הצלבנית. העיר העתיקה, עם החומות והאולמות הצלבניים, היא אתר מורשת עולמית."
+  },
+  {
+    "id": "nahariya",
+    "name": "נהריה",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.0089,
+    "lng": 35.0981,
+    "description": "עיר חוף בגליל המערבי שנוסדה ב-1934 בידי עולים מגרמניה. במרכזה זורם נחל הגעתון, ומכאן שמה – מלשון 'נהר'."
+  },
+  {
+    "id": "kiryat-shmona",
+    "name": "קריית שמונה",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 33.2073,
+    "lng": 35.5697,
+    "description": "עיר בעמק החולה למרגלות רכס רמים. נקראת על שם שמונת מגיני תל חי שנפלו ב-1920, ובהם יוסף טרומפלדור."
+  },
+  {
+    "id": "afula",
+    "name": "עפולה",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.6078,
+    "lng": 35.2897,
+    "description": "'בירת העמק' – העיר המרכזית של עמק יזרעאל, שנוסדה ב-1925. ממנה נשקפים גבעת המורה, הר תבור והגלבוע."
+  },
+  {
+    "id": "beit-shean",
+    "name": "בית שאן",
+    "category": "city",
+    "region": "jordan-deadsea",
+    "difficulty": 2,
+    "lat": 32.4973,
+    "lng": 35.4986,
+    "description": "עיר בנקודת המפגש בין עמק יזרעאל לבקעת הירדן. על חומות העיר הקדומה תלו הפלשתים את גופות שאול ובניו, ולרגלי התל נחשפה העיר הרומית-ביזנטית סקיתופוליס."
+  },
+  {
+    "id": "netanya",
+    "name": "נתניה",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 32.3215,
+    "lng": 34.8532,
+    "description": "'בירת השרון' שנוסדה ב-1929 ונקראה על שם הנדבן נתן שטראוס. ידועה בטיילת שעל מצוק הכורכר ובחופיה הארוכים."
+  },
+  {
+    "id": "ashdod",
+    "name": "אשדוד",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 31.8044,
+    "lng": 34.6553,
+    "description": "אחת מחמש ערי הפלשתים, שאליה הובא ארון הברית אחרי שנשבה. כיום עיר נמל גדולה, ונמלה מהחשובים בישראל."
+  },
+  {
+    "id": "ashkelon",
+    "name": "אשקלון",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 31.6688,
+    "lng": 34.5743,
+    "description": "עיר חוף בדרום מישור החוף, שהייתה אחת מחמש ערי הפלשתים. בגן הלאומי שבה נמצא שער מקומר מתקופת הברונזה – מהעתיקים בעולם."
+  },
+  {
+    "id": "rehovot",
+    "name": "רחובות",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.8928,
+    "lng": 34.8113,
+    "description": "מושבה שנוסדה ב-1890 ושמה לקוח מהפסוק 'כי עתה הרחיב ה' לנו'. בה פועל מכון ויצמן למדע, וכאן חי חיים ויצמן, נשיאה הראשון של ישראל."
+  },
+  {
+    "id": "beit-shemesh",
+    "name": "בית שמש",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.747,
+    "lng": 34.9881,
+    "description": "עיר בשפלה לרגלי הרי יהודה, בעמק שורק. לפי המקרא, לבית שמש הקדומה הוחזר ארון הברית משבי הפלשתים על עגלה רתומה לפרות."
+  },
+  {
+    "id": "modiin",
+    "name": "מודיעין",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.898,
+    "lng": 35.0104,
+    "description": "עיר מתוכננת בשפלה שהוקמה בשנות ה-90, סמוך למקום מוצאם של החשמונאים. בסביבתה 'קברי המכבים' ושרידים רבים מימי בית שני."
+  },
+  {
+    "id": "rishon-lezion",
+    "name": "ראשון לציון",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 31.973,
+    "lng": 34.7925,
+    "description": "מהמושבות הראשונות (1882). כאן הונף לראשונה דגל כחול-לבן ונכתבה 'התקווה' כשיר המושבה, וביקבי כרמל שבה החלה תעשיית היין המודרנית בארץ."
+  },
+  {
+    "id": "petah-tikva",
+    "name": "פתח תקווה",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 32.084,
+    "lng": 34.8878,
+    "description": "'אם המושבות' – נוסדה ב-1878 בידי יהודים מירושלים כמושבה החקלאית העברית הראשונה. שמה לקוח מספר הושע: 'ואת עמק עכור לפתח תקווה'."
+  },
+  {
+    "id": "hadera",
+    "name": "חדרה",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 32.434,
+    "lng": 34.9196,
+    "description": "מושבה שנוסדה ב-1891 על אדמת ביצות, ורבים ממייסדיה מתו ממלריה. עצי האקליפטוס שנשתלו לייבוש הביצות הפכו לסמל העיר."
+  },
+  {
+    "id": "ramla",
+    "name": "רמלה",
+    "category": "city",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.9293,
+    "lng": 34.8664,
+    "description": "העיר היחידה בארץ שייסדו הערבים (המאה ה-8), והיא הייתה בירת מחוז פלסטין. בה 'המגדל הלבן' ו'בריכת הקשתות' התת-קרקעית."
+  },
+  {
+    "id": "ariel",
+    "name": "אריאל",
+    "category": "city",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 1,
+    "lat": 32.1046,
+    "lng": 35.1745,
+    "description": "'בירת השומרון' – עיר שנוסדה ב-1978 על רכס בלב השומרון. פועלת בה אוניברסיטת אריאל, הראשונה ביהודה ושומרון."
+  },
+  {
+    "id": "maale-adumim",
+    "name": "מעלה אדומים",
+    "category": "city",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 1,
+    "lat": 31.777,
+    "lng": 35.298,
+    "description": "עיר בשולי מדבר יהודה, ממזרח לירושלים, על הדרך היורדת ליריחו. שמה לקוח מספר יהושע ומתאר את הסלעים האדמדמים שבאזור."
+  },
+  {
+    "id": "beitar-illit",
+    "name": "ביתר עילית",
+    "category": "city",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.6964,
+    "lng": 35.115,
+    "description": "עיר חרדית בהרי יהודה, דרומית-מערבית לירושלים. נקראת על שם ביתר העתיקה, מעוזו האחרון של בר כוכבא שנפל ב-135 לספירה."
+  },
+  {
+    "id": "modiin-illit",
+    "name": "מודיעין עילית",
+    "category": "city",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.933,
+    "lng": 35.041,
+    "description": "העיר הגדולה ביהודה ושומרון ואחת הערים החרדיות הגדולות בארץ. שוכנת בשולי השפלה, ממזרח לעיר מודיעין."
+  },
+  {
+    "id": "dimona",
+    "name": "דימונה",
+    "category": "city",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 31.07,
+    "lng": 35.033,
+    "description": "עיר פיתוח בנגב שנוסדה ב-1955, ושמה לקוח מרשימת ערי יהודה בספר יהושע. ידועה בקהילת 'העבריים' ובקריה למחקר גרעיני הסמוכה."
+  },
+  {
+    "id": "arad",
+    "name": "ערד",
+    "category": "city",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 31.2589,
+    "lng": 35.2128,
+    "description": "עיר מתוכננת בצפון-מזרח הנגב, בשולי מדבר יהודה, שנוסדה ב-1962. ידועה באוויר הצח והיבש ומשמשת שער לים המלח ולמצדה."
+  },
+  {
+    "id": "katzrin",
+    "name": "קצרין",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.9926,
+    "lng": 35.6907,
+    "description": "'בירת הגולן' – העיר היחידה ברמת הגולן, שנוסדה ב-1977. לצדה כפר יהודי עתיק מתקופת התלמוד עם בית כנסת משוחזר."
+  },
+  {
+    "id": "karmiel",
+    "name": "כרמיאל",
+    "category": "city",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.919,
+    "lng": 35.295,
+    "description": "עיר בגליל, בבקעת בית הכרם, שנוסדה ב-1964. שמה מחבר בין 'כרם' ל'אל', והיא ידועה בפסטיבל המחולות השנתי."
+  },
+  {
+    "id": "sderot",
+    "name": "שדרות",
+    "category": "city",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 31.525,
+    "lng": 34.596,
+    "description": "עיר בנגב המערבי, סמוך לרצועת עזה, שספגה אלפי רקטות לאורך השנים. ידועה גם כחממה של המוזיקה הישראלית."
+  },
+  {
+    "id": "mitzpe-ramon",
+    "name": "מצפה רמון",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 30.6124,
+    "lng": 34.8019,
+    "description": "עיירה על שפת מכתש רמון, בגובה של כ-900 מ'. מרכז המבקרים והטיילת שעל שפת המכתש הם נקודת מוצא לטיולים בלב הנגב."
+  },
+  {
+    "id": "kiryat-arba",
+    "name": "קריית ארבע",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.5278,
+    "lng": 35.1192,
+    "description": "יישוב עירוני הצמוד לחברון, שנוסד ב-1972. שמו לקוח משמה הקדום של חברון בספר בראשית – 'קרית ארבע היא חברון'."
+  },
+  {
+    "id": "ofra",
+    "name": "עפרה",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.9535,
+    "lng": 35.2605,
+    "description": "יישוב בבנימין שנוסד ב-1975, מהראשונים של גוש אמונים. שמו לקוח מעפרה המקראית שבנחלת שבט בנימין."
+  },
+  {
+    "id": "alon-moreh",
+    "name": "אלון מורה",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 32.233,
+    "lng": 35.335,
+    "description": "יישוב על רכס ממזרח לשכם. שמו מזכיר את 'אלון מורה' – המקום הראשון שבו עצר אברם בבואו לארץ כנען ושם שמע את ההבטחה 'לזרעך אתן את הארץ הזאת'."
+  },
+  {
+    "id": "yitzhar",
+    "name": "יצהר",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 32.1686,
+    "lng": 35.2338,
+    "description": "יישוב בשומרון מדרום לשכם, על רכס מול הר גריזים. שמו לקוח מהברכה 'דגנך ותירושך ויצהרך' – שמן הזית שהאזור מפורסם בו."
+  },
+  {
+    "id": "kedumim",
+    "name": "קדומים",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 32.213,
+    "lng": 35.16,
+    "description": "יישוב בשומרון שנוסד ב-1975 אחרי מאבק ממושך של גרעין 'אלון מורה' בתחנת הרכבת בסבסטיה. נחשב ל'אם המושבות' של השומרון."
+  },
+  {
+    "id": "eli",
+    "name": "עלי",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 32.0695,
+    "lng": 35.2625,
+    "description": "יישוב בבנימין, לצד דרך האבות (כביש 60), סמוך לשילה הקדומה. נקרא על שם עלי הכהן ששירת במשכן שבשילה."
+  },
+  {
+    "id": "karnei-shomron",
+    "name": "קרני שומרון",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 32.1722,
+    "lng": 35.0978,
+    "description": "יישוב עירוני במערב השומרון שנוסד ב-1977. שוכן על גבעות המשקיפות אל השפלה ומישור החוף."
+  },
+  {
+    "id": "kfar-etzion",
+    "name": "כפר עציון",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.6487,
+    "lng": 35.115,
+    "description": "קיבוץ בגוש עציון שנפל במלחמת העצמאות, יום לפני הכרזת המדינה, ובקרב נהרגו עשרות ממגיניו. אחרי מלחמת ששת הימים שבו אליו בני המגינים והקימו אותו מחדש."
+  },
+  {
+    "id": "efrat",
+    "name": "אפרת",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.6536,
+    "lng": 35.1509,
+    "description": "יישוב עירוני בגוש עציון, על רכסי הרי יהודה מדרום לבית לחם. שמו לקוח מאפרת – שמה הקדום של בית לחם, 'בדרך אפרתה'."
+  },
+  {
+    "id": "tekoa",
+    "name": "תקוע",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.6533,
+    "lng": 35.2293,
+    "description": "יישוב בשולי מדבר יהודה, ממזרח לגוש עציון. נקרא על שם תקוע המקראית, עירו של הנביא עמוס – 'אשר היה בנוקדים מתקוע'."
+  },
+  {
+    "id": "otniel",
+    "name": "עתניאל",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.438,
+    "lng": 35.023,
+    "description": "יישוב בדרום הר חברון, לצד כביש 60. נקרא על שם עתניאל בן קנז, השופט הראשון, שכבש את קרית ספר (דביר) שבאזור."
+  },
+  {
+    "id": "beit-horon",
+    "name": "בית חורון",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.8782,
+    "lng": 35.1268,
+    "description": "יישוב לצד כביש 443, על 'מעלה בית חורון' – דרך עתיקה מהשפלה אל ההר. כאן ניצח יהושע את מלכי האמורי ('שמש בגבעון דום'), וכאן היכה יהודה המכבי את צבא סרון."
+  },
+  {
+    "id": "mitzpe-yericho",
+    "name": "מצפה יריחו",
+    "category": "settlement",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.8155,
+    "lng": 35.3943,
+    "description": "יישוב על שפת מדבר יהודה, בדרך היורדת מירושלים ליריחו. מתצפיותיו נשקפים בקעת הירדן, יריחו והרי מואב."
+  },
+  {
+    "id": "mehola",
+    "name": "מחולה",
+    "category": "settlement",
+    "region": "jordan-deadsea",
+    "difficulty": 3,
+    "lat": 32.3652,
+    "lng": 35.5156,
+    "description": "מושב בצפון בקעת הירדן, הראשון שהוקם בבקעה אחרי מלחמת ששת הימים (1968). שמו מזכיר את 'אבל מחולה', עירו של הנביא אלישע."
+  },
+  {
+    "id": "bekaot",
+    "name": "בקעות",
+    "category": "settlement",
+    "region": "jordan-deadsea",
+    "difficulty": 3,
+    "lat": 32.2428,
+    "lng": 35.4537,
+    "description": "מושב בבקעת הירדן, בצומת דרכים אסטרטגי בין הרי השומרון לבקעה. מוקף בחממות ובמטעי תמרים."
+  },
+  {
+    "id": "maale-efraim",
+    "name": "מעלה אפרים",
+    "category": "settlement",
+    "region": "jordan-deadsea",
+    "difficulty": 2,
+    "lat": 32.068,
+    "lng": 35.4,
+    "description": "יישוב על המדרונות המזרחיים של הרי השומרון, היורדים לבקעת הירדן. מעליו מתנשא הר סרטבה."
+  },
+  {
+    "id": "almog",
+    "name": "אלמוג",
+    "category": "settlement",
+    "region": "jordan-deadsea",
+    "difficulty": 3,
+    "lat": 31.79,
+    "lng": 35.4616,
+    "description": "קיבוץ בצפון ים המלח, סמוך לצומת בית הערבה. לא רחוק ממנו נמצא אתר הטבילה 'קאסר אל-יהוד' על הירדן, שם לפי המסורת חצו בני ישראל את הנהר."
+  },
+  {
+    "id": "kalia",
+    "name": "קליה",
+    "category": "settlement",
+    "region": "jordan-deadsea",
+    "difficulty": 2,
+    "lat": 31.7498,
+    "lng": 35.4661,
+    "description": "קיבוץ בצפון-מערב ים המלח, סמוך לקומראן. שמו נלקח ממפעל האשלג הראשון שהוקם בצפון ים המלח בשנות ה-30."
+  },
+  {
+    "id": "neot-hakikar",
+    "name": "נאות הכיכר",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 3,
+    "lat": 30.933,
+    "lng": 35.3772,
+    "description": "מושב בצפון הערבה, דרומית לים המלח, בלב 'כיכר הירדן' המקראית. נודע בחקלאות מדבר מתקדמת ובציפורים הנודדות בבריכות הסמוכות."
+  },
+  {
+    "id": "merom-golan",
+    "name": "מרום גולן",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.1321,
+    "lng": 35.7773,
+    "description": "הקיבוץ הראשון שהוקם ברמת הגולן אחרי מלחמת ששת הימים (1967). שוכן למרגלות הר בנטל, ליד עמק הבכא."
+  },
+  {
+    "id": "majdal-shams",
+    "name": "מג'דל שמס",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.2684,
+    "lng": 35.7694,
+    "description": "היישוב הדרוזי הגדול ברמת הגולן, למרגלות החרמון. נודע במטעי התפוחים והדובדבנים ובנוף ההררי שמסביבו."
+  },
+  {
+    "id": "metula",
+    "name": "מטולה",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 33.278,
+    "lng": 35.578,
+    "description": "המושבה הצפונית בישראל, שנוסדה ב-1896 בתמיכת הברון רוטשילד. מוקפת בגבול לבנון משלושה כיוונים, ולצדה שמורת נחל עיון."
+  },
+  {
+    "id": "rosh-pina",
+    "name": "ראש פינה",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.969,
+    "lng": 35.544,
+    "description": "מהמושבות הראשונות (1882), על המדרונות המזרחיים של הר כנען. שמה לקוח מהפסוק 'אבן מאסו הבונים היתה לראש פינה'."
+  },
+  {
+    "id": "yesud-hamaala",
+    "name": "יסוד המעלה",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.0584,
+    "lng": 35.6079,
+    "description": "המושבה העברית הראשונה בגליל העליון (1883), על חופו של אגם החולה שיובש. במקום מוזיאון המספר על המתיישבים הראשונים ועל חיי הביצה."
+  },
+  {
+    "id": "degania",
+    "name": "דגניה א'",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.7085,
+    "lng": 35.5749,
+    "description": "'אם הקבוצות' – הקבוצה הראשונה בארץ, שנוסדה ב-1910 בדרום הכנרת. בשער הקיבוץ עומד טנק סורי שנעצר כאן במלחמת העצמאות."
+  },
+  {
+    "id": "kvutzat-kinneret",
+    "name": "קבוצת כנרת",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.7139,
+    "lng": 35.5625,
+    "description": "קבוצה ותיקה בדרום-מערב הכנרת, שצמחה מ'חוות כנרת' – החווה ששם התגבשה הקבוצה הראשונה. בבית הקברות שלה, על שפת האגם, קבורה רחל המשוררת."
+  },
+  {
+    "id": "nahalal",
+    "name": "נהלל",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.6901,
+    "lng": 35.1968,
+    "description": "המושב הראשון בארץ ישראל (1921), שתוכנן בצורה עגולה ייחודית בידי האדריכל ריכרד קאופמן. כאן גדל וקבור משה דיין."
+  },
+  {
+    "id": "zichron-yaakov",
+    "name": "זכרון יעקב",
+    "category": "settlement",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 32.571,
+    "lng": 34.952,
+    "description": "מושבה שנוסדה ב-1882 על כתף הכרמל הדרומי ונקראה על שם אביו של הברון רוטשילד. הייתה מרכז מחתרת ניל״י, ובה יקב היין ההיסטורי."
+  },
+  {
+    "id": "hanita",
+    "name": "חניתה",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 3,
+    "lat": 33.0874,
+    "lng": 35.1733,
+    "description": "קיבוץ על גבול לבנון שהוקם ב-1938 כיישוב 'חומה ומגדל' בקרבות קשים. היה לסמל של ההתיישבות בגליל המערבי."
+  },
+  {
+    "id": "ein-gev",
+    "name": "עין גב",
+    "category": "settlement",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.7811,
+    "lng": 35.6389,
+    "description": "קיבוץ על החוף המזרחי של הכנרת, שהוקם ב-1937 כיישוב 'חומה ומגדל'. מפורסם במסעדת הדגים ובפסטיבל המוזיקה שלו."
+  },
+  {
+    "id": "kfar-aza",
+    "name": "כפר עזה",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 31.4833,
+    "lng": 34.5333,
+    "description": "קיבוץ בעוטף עזה שנוסד ב-1951, סמוך לגבול הרצועה. נפגע קשות בטבח השבעה באוקטובר 2023."
+  },
+  {
+    "id": "beeri",
+    "name": "בארי",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 31.4242,
+    "lng": 34.4911,
+    "description": "קיבוץ בנגב המערבי שנוסד ב-1946 כאחת מ-11 הנקודות בנגב. נקרא על שם ברל כצנלסון ('בארי'), והיה הקיבוץ שנפגע הכי קשה בשבעה באוקטובר 2023."
+  },
+  {
+    "id": "nahal-oz",
+    "name": "נחל עוז",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 31.4724,
+    "lng": 34.4982,
+    "description": "קיבוץ שהקים גרעין נח״ל ב-1951, היישוב הקרוב ביותר לעזה. בהלווייתו של רועי רוטברג מהקיבוץ נשא משה דיין את 'הספד רועי' המפורסם."
+  },
+  {
+    "id": "nir-oz",
+    "name": "ניר עוז",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 3,
+    "lat": 31.3096,
+    "lng": 34.4008,
+    "description": "קיבוץ בחבל אשכול, בדרום עוטף עזה, שנוסד ב-1955. נפגע קשות בשבעה באוקטובר 2023, ורבים מחבריו נרצחו או נחטפו לעזה."
+  },
+  {
+    "id": "yad-mordechai",
+    "name": "יד מרדכי",
+    "category": "settlement",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.5887,
+    "lng": 34.559,
+    "description": "קיבוץ בדרום מישור החוף שנקרא על שם מרדכי אנילביץ', מפקד מרד גטו ורשה. במלחמת העצמאות עצרו מגיניו את הצבא המצרי במשך ימים ארוכים."
+  },
+  {
+    "id": "sde-boker",
+    "name": "שדה בוקר",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 1,
+    "lat": 30.8737,
+    "lng": 34.7926,
+    "description": "קיבוץ בלב הנגב שאליו הצטרף דוד בן-גוריון ב-1953, כדי להוות דוגמה להפרחת השממה. 'צריף בן-גוריון' משמש כיום כמוזיאון."
+  },
+  {
+    "id": "yotvata",
+    "name": "יטבתה",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 29.8962,
+    "lng": 35.0601,
+    "description": "קיבוץ בדרום הערבה, שנקרא על שם תחנה במסעות בני ישראל – 'ארץ נחלי מים'. מפורסם במחלבה ובשמורת חי-בר הסמוכה."
+  },
+  {
+    "id": "hatzeva",
+    "name": "חצבה",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 3,
+    "lat": 30.7677,
+    "lng": 35.2796,
+    "description": "מושב בצפון הערבה, סמוך למבצר עין חצבה – שזוהה עם תמר המקראית. מרכז חקלאי לגידולי ירקות ופירות מדבר."
+  },
+  {
+    "id": "yeruham",
+    "name": "ירוחם",
+    "category": "settlement",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 30.987,
+    "lng": 34.929,
+    "description": "עיירה בנגב שנוסדה ב-1951. לצדה אגם ירוחם, ובסמוך נמצא המכתש הגדול עם החולות הצבעוניים."
+  },
+  {
+    "id": "tel-shiloh",
+    "name": "שילה הקדומה",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 32.0557,
+    "lng": 35.2898,
+    "description": "המקום שבו עמד המשכן כ-369 שנה בימי השופטים – הבירה הרוחנית הראשונה של עם ישראל. כאן התפללה חנה לבן, ונולד שמואל הנביא."
+  },
+  {
+    "id": "cave-of-patriarchs",
+    "name": "מערת המכפלה, חברון",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 1,
+    "lat": 31.5248,
+    "lng": 35.1108,
+    "description": "המערה שקנה אברהם מעפרון החיתי, ולפי המסורת קבורים בה אברהם ושרה, יצחק ורבקה, יעקב ולאה. המבנה ההורדיאני העצום הוא מהמבנים העתיקים בעולם שעדיין בשימוש."
+  },
+  {
+    "id": "masada",
+    "name": "מצדה",
+    "category": "historical",
+    "region": "jordan-deadsea",
+    "difficulty": 1,
+    "lat": 31.3156,
+    "lng": 35.3539,
+    "description": "מבצר-ארמון שבנה הורדוס על צוק מבודד מעל ים המלח. כאן התבצרו המורדים האחרונים במרד הגדול ברומאים, עד נפילת המצודה ב-73 לספירה. אתר מורשת עולמית."
+  },
+  {
+    "id": "tel-megiddo",
+    "name": "תל מגידו",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.5854,
+    "lng": 35.1842,
+    "description": "תל עתיק השולט על 'דרך הים' ועל מעבר נחל עירון, ובו כ-20 שכבות של ערים. בברית החדשה הוא 'הר מגידו' – ארמגדון, זירת הקרב של אחרית הימים."
+  },
+  {
+    "id": "tel-dan",
+    "name": "תל דן",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.2486,
+    "lng": 35.6522,
+    "description": "עיר שבט דן בקצה הצפוני של הארץ – 'מדן ועד באר שבע'. נמצאו בו שער כנעני מקומר, הבמה של ירבעם וכתובת 'בית דוד' המפורסמת, לצד מעיינות הדן השופעים."
+  },
+  {
+    "id": "caesarea",
+    "name": "קיסריה",
+    "category": "historical",
+    "region": "coast-shephelah",
+    "difficulty": 1,
+    "lat": 32.5003,
+    "lng": 34.8919,
+    "description": "עיר נמל שהקים הורדוס לכבוד הקיסר אוגוסטוס, ושימשה בירת פרובינקיית יהודה הרומית. בה תיאטרון, היפודרום, אמת מים ומבצר צלבני."
+  },
+  {
+    "id": "hippos",
+    "name": "סוסיתא (היפוס)",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 3,
+    "lat": 32.7778,
+    "lng": 35.6615,
+    "description": "עיר יוונית-רומית על הר שמעל החוף המזרחי של הכנרת, מערי הדקפוליס. נקראה 'סוסיתא' (ביוונית 'היפוס') כי הרכס דומה לגב של סוס."
+  },
+  {
+    "id": "beit-el",
+    "name": "בית אל הקדומה",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.9259,
+    "lng": 35.2398,
+    "description": "המקום שבו חלם יעקב על הסולם ואמר 'אין זה כי אם בית אלהים'. לימים הציב בו ירבעם בן נבט את אחד מעגלי הזהב."
+  },
+  {
+    "id": "city-of-david",
+    "name": "עיר דוד",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 1,
+    "lat": 31.7723,
+    "lng": 35.2357,
+    "description": "הגרעין הקדום של ירושלים, על הרכס שמדרום להר הבית. כאן מלך דוד, וכאן נמצאים מעיין הגיחון, נקבת חזקיהו ובריכת השילוח."
+  },
+  {
+    "id": "herodion",
+    "name": "הרודיון",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.6656,
+    "lng": 35.2418,
+    "description": "מבצר-ארמון שבנה הורדוס על הר בצורת חרוט, דרומית-מזרחית לבית לחם. ב-2007 נמצא בו קברו של הורדוס, ובמרד בר כוכבא שימש מפקדה למורדים."
+  },
+  {
+    "id": "belvoir",
+    "name": "כוכב הירדן",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.5956,
+    "lng": 35.5215,
+    "description": "מבצר צלבני על שפת רמת יששכר, כ-500 מ' מעל בקעת הירדן. הצלבנים קראו לו 'בלוואר' – 'נוף יפה' – בזכות התצפית המרהיבה."
+  },
+  {
+    "id": "western-wall",
+    "name": "הכותל המערבי",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 1,
+    "lat": 31.7767,
+    "lng": 35.2345,
+    "description": "שריד של החומה התומכת בהר הבית שבנה הורדוס, והמקום הקדוש ביותר שבו מתפללים יהודים. שוחרר במלחמת ששת הימים ב-1967."
+  },
+  {
+    "id": "rachels-tomb",
+    "name": "קבר רחל",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.7193,
+    "lng": 35.2021,
+    "description": "קבר רחל אמנו בכניסה לבית לחם, 'בדרך אפרתה'. לפי המסורת רחל 'מבכה על בניה' היוצאים לגלות ומתפללת לשובם."
+  },
+  {
+    "id": "ancient-jericho",
+    "name": "יריחו העתיקה (תל א-סולטן)",
+    "category": "historical",
+    "region": "jordan-deadsea",
+    "difficulty": 2,
+    "lat": 31.8711,
+    "lng": 35.444,
+    "description": "אחת הערים העתיקות בעולם, עם שרידים בני כ-10,000 שנה. זו העיר הראשונה שכבשו בני ישראל בארץ, כשחומותיה נפלו לקול השופרות."
+  },
+  {
+    "id": "qumran",
+    "name": "קומראן",
+    "category": "historical",
+    "region": "jordan-deadsea",
+    "difficulty": 2,
+    "lat": 31.7411,
+    "lng": 35.459,
+    "description": "יישוב מימי בית שני על מדרגה מעל ים המלח, כנראה של כת האיסיים. במערות הסמוכות נמצאו המגילות הגנוזות – כתבי היד העתיקים ביותר של התנ״ך."
+  },
+  {
+    "id": "mount-gerizim",
+    "name": "הר גריזים",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 32.1997,
+    "lng": 35.273,
+    "description": "הר הברכה, שעליו עמדו שישה שבטים בטקס הברכה והקללה בימי יהושע. ההר קדוש לשומרונים, שעדיין מקריבים עליו את קורבן הפסח."
+  },
+  {
+    "id": "mount-ebal",
+    "name": "הר עיבל",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 32.2336,
+    "lng": 35.2734,
+    "description": "ההר הגבוה בצפון השומרון, מול הר גריזים, שעליו נאמרו הקללות בטקס הברית. על מדרונו התגלה מבנה שזוהה כמזבח שבנה יהושע עם הכניסה לארץ."
+  },
+  {
+    "id": "josephs-tomb",
+    "name": "קבר יוסף",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 32.2132,
+    "lng": 35.285,
+    "description": "לפי המסורת קבור כאן יוסף, שעצמותיו הועלו ממצרים בידי בני ישראל. הקבר נמצא בשכם, בחלקת השדה שנתן יעקב לבנו."
+  },
+  {
+    "id": "nebi-samuel",
+    "name": "נבי סמואל",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.8328,
+    "lng": 35.1804,
+    "description": "פסגה בולטת מצפון-מערב לירושלים, שלפי המסורת בה קבור שמואל הנביא. הצלבנים קראו לה 'הר השמחה', כי ממנה ראו לראשונה את ירושלים."
+  },
+  {
+    "id": "tel-azekah",
+    "name": "תל עזקה (עמק האלה)",
+    "category": "historical",
+    "region": "coast-shephelah",
+    "difficulty": 3,
+    "lat": 31.6992,
+    "lng": 34.9359,
+    "description": "תל המשקיף על עמק האלה, שבו התחולל קרב דוד וגוליית. מראש התל רואים את אפיק הנחל שממנו בחר דוד חמש אבנים חלוקות."
+  },
+  {
+    "id": "tel-lachish",
+    "name": "תל לכיש",
+    "category": "historical",
+    "region": "coast-shephelah",
+    "difficulty": 3,
+    "lat": 31.5655,
+    "lng": 34.8492,
+    "description": "עיר המלוכה השנייה בחשיבותה בממלכת יהודה. המצור האשורי עליה בימי סנחריב (701 לפנה״ס) מתועד בתבליטים מפורסמים מארמון נינווה."
+  },
+  {
+    "id": "beit-guvrin",
+    "name": "בית גוברין-מרשה",
+    "category": "historical",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.5979,
+    "lng": 34.8976,
+    "description": "גן לאומי עם מאות מערות חצובות בסלע הקירטון – מערות פעמון, קולומבריום ומערות קבורה מעוטרות. מרשה הייתה עיר חשובה בתקופה ההלניסטית, והאתר הוכרז כאתר מורשת עולמית."
+  },
+  {
+    "id": "beit-shearim",
+    "name": "בית שערים",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.7035,
+    "lng": 35.1291,
+    "description": "מקום מושבה של הסנהדרין בימי רבי יהודה הנשיא, עורך המשנה. מערות הקבורה העצומות שבה הוכרזו כאתר מורשת עולמית."
+  },
+  {
+    "id": "tzippori",
+    "name": "ציפורי",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.753,
+    "lng": 35.279,
+    "description": "בירת הגליל בימי המשנה, שבה ישב רבי יהודה הנשיא וחתם את המשנה. מפורסמת ברצפות הפסיפס, ובהן 'המונה ליזה של הגליל'."
+  },
+  {
+    "id": "gamla",
+    "name": "גמלא",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.902,
+    "lng": 35.7406,
+    "description": "עיר יהודית על רכס בצורת גב גמל, שנפלה לרומאים ב-67 לספירה אחרי מצור קשה. בשמורה גם מפל גמלא, מהגבוהים בארץ, ותצפית על נשרים."
+  },
+  {
+    "id": "korazim",
+    "name": "כורזים",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 3,
+    "lat": 32.9117,
+    "lng": 35.5645,
+    "description": "עיירה יהודית מימי התלמוד מצפון לכנרת, הבנויה כולה מבזלת שחורה. בבית הכנסת שלה נמצא 'כיסא משה' מגולף באבן."
+  },
+  {
+    "id": "capernaum",
+    "name": "כפר נחום",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.8805,
+    "lng": 35.5755,
+    "description": "עיירת דייגים יהודית לחוף הכנרת, שבה פעל ישו לפי הברית החדשה. במקום שרידי בית כנסת מאבן גיר לבנה, הבולט על רקע בתי הבזלת השחורים."
+  },
+  {
+    "id": "mount-tabor",
+    "name": "הר תבור",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.6867,
+    "lng": 35.3895,
+    "description": "הר עגול ובודד המתנשא מעל עמק יזרעאל. כאן כינסו דבורה הנביאה וברק בן אבינועם את הלוחמים למלחמה בסיסרא, ולפי המסורת הנוצרית התרחשה כאן 'ההשתנות'."
+  },
+  {
+    "id": "muhraka",
+    "name": "קרן הכרמל (המוחרקה)",
+    "category": "historical",
+    "region": "coast-shephelah",
+    "difficulty": 3,
+    "lat": 32.67,
+    "lng": 35.087,
+    "description": "פסגה בדרום-מזרח הכרמל, שלפי המסורת בה התמודד אליהו הנביא עם נביאי הבעל. מהתצפית נשקף כל עמק יזרעאל."
+  },
+  {
+    "id": "nimrod-fortress",
+    "name": "מבצר נמרוד",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.2527,
+    "lng": 35.7146,
+    "description": "המבצר מימי הביניים הגדול בארץ, שנבנה במאה ה-13 על שלוחת החרמון. הוא שמר על הדרך מהגליל לדמשק."
+  },
+  {
+    "id": "tel-hazor",
+    "name": "תל חצור",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.0179,
+    "lng": 35.5688,
+    "description": "העיר הכנענית הגדולה בארץ – 'ראש כל הממלכות האלה'. יהושע שרף אותה, ושלמה המלך ביצר אותה מחדש. אתר מורשת עולמית."
+  },
+  {
+    "id": "tel-hai",
+    "name": "תל חי",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 33.2337,
+    "lng": 35.578,
+    "description": "חצר חקלאית בגליל העליון שעל הגנתה נפלו ב-1920 יוסף טרומפלדור ושבעה מחבריו. 'טוב למות בעד ארצנו' הפך לסמל של התיישבות והגנה."
+  },
+  {
+    "id": "old-jaffa",
+    "name": "יפו העתיקה",
+    "category": "historical",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 32.0543,
+    "lng": 34.7516,
+    "description": "מערי הנמל העתיקות בעולם. ממנה הפליג יונה הנביא, ודרך נמלה הובאו ארזי הלבנון לבניית בית המקדש."
+  },
+  {
+    "id": "tel-arad",
+    "name": "תל ערד",
+    "category": "historical",
+    "region": "negev-arava",
+    "difficulty": 3,
+    "lat": 31.2799,
+    "lng": 35.1255,
+    "description": "עיר כנענית ומצודה ישראלית בבקעת ערד. במצודה נחשף מקדש קטן עם מזבח – ממצא נדיר מתקופת המלוכה."
+  },
+  {
+    "id": "avdat",
+    "name": "עבדת",
+    "category": "historical",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 30.7943,
+    "lng": 34.7748,
+    "description": "עיר נבטית על 'דרך הבשמים' מפטרה לעזה, שהפכה בהמשך לעיר ביזנטית משגשגת. אתר מורשת עולמית עם מקדש, כנסיות ומערות חצובות."
+  },
+  {
+    "id": "mamshit",
+    "name": "ממשית",
+    "category": "historical",
+    "region": "negev-arava",
+    "difficulty": 3,
+    "lat": 31.0253,
+    "lng": 35.0643,
+    "description": "העיר הנבטית הקטנה והשמורה ביותר בנגב, על דרך הבשמים. נמצאו בה כנסיות עם רצפות פסיפס ובתי מגורים מפוארים."
+  },
+  {
+    "id": "shivta",
+    "name": "שבטה",
+    "category": "historical",
+    "region": "negev-arava",
+    "difficulty": 3,
+    "lat": 30.8814,
+    "lng": 34.6309,
+    "description": "עיר נבטית-ביזנטית מבודדת בנגב המערבי, שנשמרה כמעט בשלמותה. בה שלוש כנסיות ומערכת מתוחכמת לאגירת מי גשמים."
+  },
+  {
+    "id": "tel-beer-sheva",
+    "name": "תל באר שבע",
+    "category": "historical",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 31.2455,
+    "lng": 34.8408,
+    "description": "שרידי עיר מתקופת המלוכה, עם מערכת מים חצובה ומזבח קרניים. מוכרז כאתר מורשת עולמית יחד עם תל מגידו ותל חצור."
+  },
+  {
+    "id": "ammunition-hill",
+    "name": "גבעת התחמושת",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.7989,
+    "lng": 35.2282,
+    "description": "מוצב ירדני מבוצר שבו התחולל אחד הקרבות הקשים במלחמת ששת הימים. 36 לוחמי צנחנים נפלו כאן בקרב על ירושלים."
+  },
+  {
+    "id": "castel",
+    "name": "הקסטל",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.7959,
+    "lng": 35.1437,
+    "description": "מבצר על גבעה ששולטת על הדרך לירושלים, שבו התחולל קרב מכריע במלחמת העצמאות. הקרב, שבו נפל גם המפקד הערבי עבד אל-קאדר אל-חוסייני, פתח את הדרך לעיר הנצורה."
+  },
+  {
+    "id": "latrun",
+    "name": "לטרון (יד לשריון)",
+    "category": "historical",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.8378,
+    "lng": 34.9797,
+    "description": "מצודת משטרה בריטית ששלטה על הדרך לירושלים, וזירת קרבות קשים במלחמת העצמאות. כיום פועלים בה אתר ההנצחה והמוזיאון של חיל השריון."
+  },
+  {
+    "id": "sebastia",
+    "name": "שומרון העתיקה (סבסטיה)",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 32.2765,
+    "lng": 35.193,
+    "description": "בירת ממלכת ישראל, שייסד עמרי ובה מלכו אחאב ואיזבל. הורדוס בנה אותה מחדש וקרא לה סבסטיה לכבוד הקיסר אוגוסטוס."
+  },
+  {
+    "id": "mount-of-olives",
+    "name": "הר הזיתים",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.7789,
+    "lng": 35.245,
+    "description": "רכס ממזרח לעיר העתיקה, שעליו בית הקברות היהודי העתיק והחשוב בעולם. ממנו נשקף הנוף המפורסם של הר הבית והעיר העתיקה."
+  },
+  {
+    "id": "baram",
+    "name": "ברעם",
+    "category": "historical",
+    "region": "golan-galilee",
+    "difficulty": 3,
+    "lat": 33.0447,
+    "lng": 35.4147,
+    "description": "שרידי בית כנסת מפואר מימי התלמוד בגליל העליון, מהשמורים בארץ. לצדו שרידי הכפר הנוצרי-מרוני בירעם."
+  },
+  {
+    "id": "sartaba",
+    "name": "הר סרטבה (אלכסנדריון)",
+    "category": "historical",
+    "region": "jordan-deadsea",
+    "difficulty": 3,
+    "lat": 32.0962,
+    "lng": 35.4618,
+    "description": "פסגה בולטת מעל בקעת הירדן, שעליה בנו החשמונאים את מבצר אלכסנדריון. בימי בית שני הודלקו בה משואות לבשר על קידוש החודש."
+  },
+  {
+    "id": "susya",
+    "name": "סוסיא העתיקה",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.4069,
+    "lng": 35.1014,
+    "description": "עיירה יהודית מתקופת התלמוד בדרום הר חברון, עם בית כנסת מפואר ורצפות פסיפס. מערות ומתקנים חקלאיים מספרים על חיי הכפר העתיק."
+  },
+  {
+    "id": "st-george",
+    "name": "מנזר סנט ג'ורג' (ואדי קלט)",
+    "category": "historical",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.8441,
+    "lng": 35.4118,
+    "description": "מנזר יווני-אורתודוקסי הנצמד לצוק בוואדי קלט, מהמאה ה-5. לפי המסורת שהה במערה שבמקום אליהו הנביא בדרכו לסיני."
+  },
+  {
+    "id": "nahal-amud",
+    "name": "נחל עמוד",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.9307,
+    "lng": 35.4771,
+    "description": "נחל איתן היורד מהר מירון אל הכנרת, הנקרא על שם 'העמוד' – סלע בודד ותמיר בערוצו. לאורכו מערות פרהיסטוריות, טחנות קמח עתיקות ובריכות צוננות."
+  },
+  {
+    "id": "nahal-gilabon",
+    "name": "נחל ג'ילבון",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 3,
+    "lat": 33.043,
+    "lng": 35.649,
+    "description": "נחל ברמת הגולן הזורם בקניון בזלת עמוק אל עמק החולה. במסלולו מפל דבורה ומפל ג'ילבון ובריכות מים צלולים."
+  },
+  {
+    "id": "ein-gedi",
+    "name": "עין גדי",
+    "category": "nature",
+    "region": "jordan-deadsea",
+    "difficulty": 1,
+    "lat": 31.466,
+    "lng": 35.388,
+    "description": "נווה מדבר על חוף ים המלח, עם מעיינות ומפלים בנחל דוד ובנחל ערוגות. כאן הסתתר דוד מפני שאול, ובשמורה חיים יעלים ושפני סלע."
+  },
+  {
+    "id": "nahal-darga",
+    "name": "נחל דרגה",
+    "category": "nature",
+    "region": "jordan-deadsea",
+    "difficulty": 3,
+    "lat": 31.59,
+    "lng": 35.39,
+    "description": "מהנחלים המאתגרים והמרהיבים במדבר יהודה, עם גבים עמוקים, מפלים יבשים וירידות בחבלים. במערות הנחל (ואדי מורבעאת) נמצאו מכתבים מימי מרד בר כוכבא."
+  },
+  {
+    "id": "ein-mabua",
+    "name": "עין מבוע",
+    "category": "nature",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 3,
+    "lat": 31.8398,
+    "lng": 35.3492,
+    "description": "מעיין 'פועם' במדבר יהודה – מימיו פורצים ונעצרים במחזוריות. הוא אחד משלושת המעיינות של נחל פרת."
+  },
+  {
+    "id": "ein-prat",
+    "name": "נחל פרת (עין פרת)",
+    "category": "nature",
+    "region": "jerusalem-judea-samaria",
+    "difficulty": 2,
+    "lat": 31.8339,
+    "lng": 35.3014,
+    "description": "נחל במדבר יהודה עם שלושה מעיינות שופעים – עין פרת, עין מבוע ועין קלט. לאורכו בריכות, אמת מים עתיקה ומנזרים הנצמדים לצוקים."
+  },
+  {
+    "id": "makhtesh-ramon",
+    "name": "מכתש רמון",
+    "category": "nature",
+    "region": "negev-arava",
+    "difficulty": 1,
+    "lat": 30.59,
+    "lng": 34.86,
+    "description": "המכתש הגדול בעולם – כ-40 ק״מ אורכו – שנוצר מסחיפה ולא מפגיעת מטאוריט. בו סלעים צבעוניים, 'המנסרה' ומאובני אמוניטים."
+  },
+  {
+    "id": "nahal-kziv",
+    "name": "נחל כזיב (מבצר מונפור)",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.0444,
+    "lng": 35.2266,
+    "description": "נחל איתן בגליל המערבי, הזורם בקניון ירוק ועמוק. מעליו מתנשא מבצר מונפור של המסדר הטבטוני, ולאורכו מעיינות כמו עין חרדלית ועין תמיר."
+  },
+  {
+    "id": "ein-harod",
+    "name": "מעיין חרוד",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.5506,
+    "lng": 35.3642,
+    "description": "מעיין למרגלות הגלבוע, שבו בחר גדעון את 300 לוחמיו לפי האופן שבו שתו מים. כיום חלק מגן לאומי עם מדשאות ובריכה."
+  },
+  {
+    "id": "einot-tzukim",
+    "name": "עין פשחה (עינות צוקים)",
+    "category": "nature",
+    "region": "jordan-deadsea",
+    "difficulty": 2,
+    "lat": 31.715,
+    "lng": 35.452,
+    "description": "השמורה הנמוכה בעולם, על חוף ים המלח, עם מעיינות מליחים, בריכות וסבך קני סוף. בתחומה גם 'השמורה הנסתרת' שנפתחת לביקורים רק בחלק מהזמן."
+  },
+  {
+    "id": "banias",
+    "name": "הבניאס",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 33.2475,
+    "lng": 35.6934,
+    "description": "אחד ממקורות הירדן, הנובע למרגלות החרמון. במקום מקדש לאל פאן (ומכאן השם), ומפל הבניאס – השוצף בארץ."
+  },
+  {
+    "id": "hermon",
+    "name": "החרמון",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 33.31,
+    "lng": 35.782,
+    "description": "ההר הגבוה בשליטת ישראל (מעל 2,200 מ'), המכוסה שלג בחורף. ממנו נובעים מקורות הירדן, והוא מכונה 'העיניים של המדינה'."
+  },
+  {
+    "id": "hexagon-pool",
+    "name": "הבריכה המשושה (נחל משושים)",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.9389,
+    "lng": 35.6652,
+    "description": "בריכה בנחל משושים שבגולן, המוקפת בעמודי בזלת משושים שנוצרו מהתקררות לבה. אחת מתופעות הטבע המיוחדות בארץ."
+  },
+  {
+    "id": "mount-bental",
+    "name": "הר בנטל",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.1289,
+    "lng": 35.7856,
+    "description": "הר געש כבוי בצפון רמת הגולן, ועליו מוצב ותצפית. ממנו נשקפים עמק הבכא, החרמון ועיר המחוז קוניטרה שבסוריה."
+  },
+  {
+    "id": "kinneret",
+    "name": "ימת הכנרת",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 32.82,
+    "lng": 35.59,
+    "description": "אגם המים המתוקים הגדול בישראל, כ-210 מ' מתחת לפני הים. לפי המסורת שמה ניתן לה בזכות צורתה, הדומה לכינור."
+  },
+  {
+    "id": "ein-bokek",
+    "name": "עין בוקק (ים המלח)",
+    "category": "nature",
+    "region": "jordan-deadsea",
+    "difficulty": 1,
+    "lat": 31.2014,
+    "lng": 35.3639,
+    "description": "אזור המלונות לחוף ים המלח – הנקודה הנמוכה בעולם, כ-430 מ' מתחת לפני הים. המים מלוחים כל כך שאפשר לצוף בהם בקלות."
+  },
+  {
+    "id": "rosh-hanikra",
+    "name": "ראש הנקרה",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 33.0932,
+    "lng": 35.1047,
+    "description": "מצוק גיר לבן על גבול לבנון, שבבסיסו נקרות שחצבו גלי הים. רכבל יורד אל המערות, ולידן מנהרת הרכבת הבריטית."
+  },
+  {
+    "id": "nahal-snir",
+    "name": "נחל שניר (חצבאני)",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.2262,
+    "lng": 35.6204,
+    "description": "הארוך ממקורות הירדן, הנובע בלבנון. בשמורה מסלולי מים מוצלים בין עצי דולב, והנחל זורם כל השנה."
+  },
+  {
+    "id": "soreq-cave",
+    "name": "מערת הנטיפים",
+    "category": "nature",
+    "region": "coast-shephelah",
+    "difficulty": 2,
+    "lat": 31.7559,
+    "lng": 35.0222,
+    "description": "מערה קרסטית במדרונות הרי יהודה, שהתגלתה במקרה ב-1968 בפיצוץ במחצבה. היא מלאה בנטיפים וזקיפים שנוצרו במשך מאות אלפי שנים."
+  },
+  {
+    "id": "ein-avdat",
+    "name": "עין עבדת",
+    "category": "nature",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 30.8268,
+    "lng": 34.7649,
+    "description": "קניון לבן מרהיב בנחל צין, עם מעיין, מפלים ובריכות בלב המדבר. בצוקים שוכנים יעלים ועופות דורסים."
+  },
+  {
+    "id": "makhtesh-gadol",
+    "name": "המכתש הגדול",
+    "category": "nature",
+    "region": "negev-arava",
+    "difficulty": 3,
+    "lat": 30.9334,
+    "lng": 34.9736,
+    "description": "מכתש בנגב, דרומית-מזרחית לירוחם, שבו 'החולות הצבעוניים' – חול בגוונים של אדום, צהוב וסגול שנאסף מהשכבות החשופות."
+  },
+  {
+    "id": "timna",
+    "name": "פארק תמנע",
+    "category": "nature",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 29.7804,
+    "lng": 34.9801,
+    "description": "עמק בדרום הערבה שבו כרו נחושת כבר לפני כ-6,000 שנה. בפארק 'עמודי שלמה', 'הפטרייה' והעתק של המשכן במדבר."
+  },
+  {
+    "id": "coral-beach",
+    "name": "שמורת חוף האלמוגים",
+    "category": "nature",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 29.5098,
+    "lng": 34.9225,
+    "description": "שמורת טבע ימית בחוף אילת עם שונית אלמוגים טבעית ודגים צבעוניים. מהשוניות הצפוניות בעולם."
+  },
+  {
+    "id": "arbel",
+    "name": "הר ארבל",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.8215,
+    "lng": 35.496,
+    "description": "מצוק תלול המתנשא כ-400 מ' מעל הכנרת, מנקודות התצפית היפות בארץ. בצוקיו מערות מבוצרות שבהן התבצרו מורדים יהודים מול הורדוס."
+  },
+  {
+    "id": "nahal-mearot",
+    "name": "נחל מערות",
+    "category": "nature",
+    "region": "coast-shephelah",
+    "difficulty": 3,
+    "lat": 32.6712,
+    "lng": 34.9653,
+    "description": "שמורה במורדות הכרמל עם מערות שבהן חיו בני אדם קדומים לאורך מאות אלפי שנים. הוכרזה כאתר מורשת עולמית בזכות תיעוד התפתחות האדם."
+  },
+  {
+    "id": "agamon-hula",
+    "name": "אגמון החולה",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 1,
+    "lat": 33.1032,
+    "lng": 35.6077,
+    "description": "אגם קטן שהוצף מחדש בעמק החולה, אחרי ייבוש האגם והביצות בשנות ה-50. מאות אלפי עגורים ושקנאים עוצרים כאן בנדידה בין אירופה לאפריקה."
+  },
+  {
+    "id": "gan-hashlosha",
+    "name": "גן השלושה (הסחנה)",
+    "category": "nature",
+    "region": "jordan-deadsea",
+    "difficulty": 2,
+    "lat": 32.5061,
+    "lng": 35.4468,
+    "description": "בריכות מים טבעיות בטמפרטורה של כ-28 מעלות כל השנה, למרגלות הגלבוע. נקרא על שם שלושה חברים שנהרגו במקום ממוקש ב-1938."
+  },
+  {
+    "id": "tzinim-cliff",
+    "name": "מצוק הצינים (קבר בן-גוריון)",
+    "category": "nature",
+    "region": "negev-arava",
+    "difficulty": 2,
+    "lat": 30.8481,
+    "lng": 34.7822,
+    "description": "תצפית על קניון נחל צין, שבה קבורים דוד ופולה בן-גוריון. הנוף נפתח על המדבר שבן-גוריון חלם להפריח."
+  },
+  {
+    "id": "mount-meron",
+    "name": "הר מירון",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.9978,
+    "lng": 35.4137,
+    "description": "ההר הגבוה בישראל שמחוץ לרמת הגולן (1,208 מ'). למרגלותיו קבר רבי שמעון בר יוחאי, שאליו עולים רבבות בל״ג בעומר."
+  },
+  {
+    "id": "nahal-ayun",
+    "name": "נחל עיון (מפל התנור)",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 33.2697,
+    "lng": 35.5823,
+    "description": "שמורה צרה וירוקה ליד מטולה עם ארבעה מפלים, והמפורסם בהם 'מפל התנור' שגובהו כ-30 מ'. בחורף המפל שוצף ומעלה אדים כמו עשן מתנור."
+  },
+  {
+    "id": "gilboa",
+    "name": "הר הגלבוע",
+    "category": "nature",
+    "region": "golan-galilee",
+    "difficulty": 2,
+    "lat": 32.49,
+    "lng": 35.4,
+    "description": "רכס בדרום-מזרח עמק יזרעאל, שעליו נפלו שאול המלך ובניו בקרב מול הפלשתים. באביב פורחת עליו איריס הגלבוע הסגולה והנדירה."
+  }
+]

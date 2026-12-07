@@ -1,0 +1,295 @@
+@import 'tailwindcss';
+
+/* ---------- Design tokens: "Land of Israel" field palette ---------- */
+@theme {
+  --font-sans: 'Heebo', 'Assistant', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-cream: #faf8f5; /* card background */
+  --color-ink: #1f2937; /* primary text – charcoal */
+  --color-olive: #4a6b4e; /* success / settlements */
+  --color-olive-dark: #3d5a41;
+  --color-terra: #c26d4a; /* history & Bible */
+  --color-deep: #2b5b84; /* streams & springs */
+  --color-sand: #e9e2d6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #dce6ee;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+/* Floating translucent cards */
+.glass {
+  background: color-mix(in srgb, var(--color-cream) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow:
+    0 10px 30px -10px rgb(31 41 55 / 0.28),
+    0 2px 6px rgb(31 41 55 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.6);
+}
+
+.eq-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(31 41 55 / 0.2) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Leaflet tweaks ---------- */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #dce6ee;
+}
+.eq-map--clickable.leaflet-container {
+  cursor: crosshair;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+  background: rgb(250 248 245 / 0.75) !important;
+  border-radius: 8px 0 0 0;
+}
+.eq-marker {
+  background: none;
+  border: none;
+}
+
+/* Tear-drop pin */
+.eq-pin {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+.eq-pin__head {
+  position: absolute;
+  inset: 0;
+  background: var(--pin);
+  border: 2.5px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eq-pin__icon {
+  transform: rotate(45deg);
+  display: flex;
+}
+.eq-pin__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 14px;
+  height: 5px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.3);
+  filter: blur(1px);
+  z-index: -1;
+}
+.eq-pin--drop .eq-pin__head {
+  animation: eq-drop 0.55s cubic-bezier(0.25, 1.4, 0.5, 1) both;
+}
+.eq-pin--drop .eq-pin__shadow {
+  animation: eq-shadow 0.55s ease-out both;
+}
+@keyframes eq-drop {
+  0% {
+    transform: translateY(-48px) rotate(-45deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(-45deg);
+  }
+}
+@keyframes eq-shadow {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* The player's guess */
+.eq-guess {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eq-guess span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+}
+.eq-guess--pending::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(31 41 55 / 0.35);
+  animation: eq-pulse 1.4s ease-out infinite;
+}
+.eq-guess--pending {
+  cursor: grab;
+}
+@keyframes eq-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Animated dashed connector */
+.eq-line {
+  animation: eq-march 0.9s linear infinite;
+}
+@keyframes eq-march {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+/* Distance badge */
+.eq-marker--badge {
+  overflow: visible;
+}
+.eq-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  background: var(--badge);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+  direction: rtl;
+  animation: eq-badge-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes eq-badge-pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Summary numbered markers */
+.eq-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pin);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+
+/* Tooltips */
+.leaflet-tooltip.eq-tooltip {
+  direction: rtl;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border: none;
+  border-radius: 10px;
+  padding: 4px 10px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+}
+.leaflet-tooltip.eq-tooltip--muted {
+  font-weight: 600;
+  font-size: 12px;
+  color: rgb(31 41 55 / 0.7);
+}
+
+/* ---------- UI animations ---------- */
+.eq-sheet-in {
+  animation: eq-sheet-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes eq-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.eq-fade-up {
+  animation: eq-fade-up 0.4s ease-out both;
+}
+@keyframes eq-fade-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.eq-pop {
+  animation: eq-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes eq-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
