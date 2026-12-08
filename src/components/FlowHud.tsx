@@ -6,13 +6,11 @@ import { HudPortal } from '../stage';
 export function BrandHud() {
   return (
     <HudPortal>
-      <div className="glass pointer-events-auto flex min-w-0 items-center gap-2 rounded-2xl px-2.5 py-1.5 sm:gap-2.5 sm:px-3 sm:py-2">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-olive text-white sm:h-9 sm:w-9">
-          <Compass size={20} aria-hidden />
-        </span>
-        <div className="min-w-0">
-          <h1 className="truncate text-base leading-tight font-black text-ink sm:text-lg">מסע בארץ ישראל</h1>
-          <p className="hidden truncate text-xs text-ink/55 sm:block">לומדים את הארץ – ואז נבחנים</p>
+      <div className="eq-cartouche pointer-events-auto mx-1.5 flex min-w-0 items-center gap-2.5 px-4 py-1.5 sm:px-6">
+        <Compass size={20} strokeWidth={1.5} className="shrink-0 text-ink" aria-hidden />
+        <div className="min-w-0 text-center">
+          <h1 className="truncate text-lg leading-tight font-bold text-ink sm:text-xl">מסע בארץ ישראל</h1>
+          <p className="truncate text-[11px] tracking-[0.08em] text-ink/65">לומדים את הארץ · ואז נבחנים</p>
         </div>
       </div>
     </HudPortal>
@@ -58,7 +56,7 @@ export function FlowHud({
           </button>
         )}
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-sm font-bold text-ink">
+          <div className="flex items-center gap-2 text-[15px] font-bold text-ink">
             <span className="truncate">{title}</span>
             {meta && <span className="ms-auto shrink-0 tabular-nums text-ink/60">{meta}</span>}
           </div>
@@ -71,7 +69,7 @@ export function FlowHud({
               aria-valuenow={Math.round(progress * 100)}
             >
               <div
-                className="h-full rounded-full bg-olive transition-all duration-500"
+                className="h-full rounded-full bg-ink transition-all duration-500"
                 style={{ width: `${Math.min(100, Math.max(0, progress * 100))}%` }}
               />
             </div>

@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpenCheck, Dumbbell, Home, PartyPopper, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpenCheck, Dumbbell, Home, Play } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlowHud } from '../components/FlowHud';
 import type { MapScene } from '../components/map/GameMap';
@@ -16,7 +16,7 @@ import {
   orientationHint,
 } from '../lib/curriculum';
 import { haversineKm } from '../lib/geo';
-import { CATEGORIES } from '../lib/meta';
+import { CATEGORIES, hebrewNumeral } from '../lib/meta';
 import { shuffle } from '../lib/random';
 import { useMapScene, useStage } from '../stage';
 import type { Location } from '../types';
@@ -168,16 +168,16 @@ function IntroStep({ places, step, onStep }: { places: Location[]; step: number;
             <BookOpenCheck size={20} aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-ink/60">
-              מקום {step + 1} מתוך {places.length} · הכירו את
+            <p className="eq-caps text-xs font-bold text-terra">
+              מקום {hebrewNumeral(step + 1)} מתוך {hebrewNumeral(places.length)} · הכירו את
             </p>
-            <h2 className="truncate text-2xl leading-tight font-extrabold text-ink">{current.name}</h2>
+            <h2 className="truncate text-3xl leading-tight font-bold text-ink">{current.name}</h2>
           </div>
         </div>
       }
     >
       <div className="space-y-4">
-        <PlaceCard loc={current} />
+        <PlaceCard loc={current} showName={false} />
         <div className="flex gap-2">
           {step > 0 && (
             <Button variant="secondary" onClick={() => onStep(step - 1)} aria-label="המקום הקודם">
@@ -220,7 +220,7 @@ function Overview({ places, onBack, onStart }: { places: Location[]; onBack: () 
       header={
         <div>
           <p className="text-sm font-medium text-ink/60">כל המקומות של השיעור</p>
-          <h2 className="text-2xl leading-tight font-extrabold text-ink">הסתכלו על המפה ונסו לזכור</h2>
+          <h2 className="text-2xl leading-tight font-bold text-ink">הסתכלו על המפה ונסו לזכור</h2>
         </div>
       }
     >
@@ -294,11 +294,9 @@ function Complete({
       resetKey="complete"
       header={
         <div className="flex items-center gap-3">
-          <span className="eq-pop flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#C9A227] text-white">
-            <PartyPopper size={24} aria-hidden />
-          </span>
+          <span className="eq-seal eq-pop h-16 w-16 shrink-0 -rotate-12 text-sm font-bold tracking-wider">נלמד</span>
           <div>
-            <h2 className="text-xl leading-tight font-extrabold text-ink">כל הכבוד! השיעור הושלם</h2>
+            <h2 className="text-2xl leading-tight font-bold text-ink">כל הכבוד! השיעור הושלם</h2>
             <p className="text-sm text-ink/65">למדתם {places.length} מקומות חדשים</p>
           </div>
         </div>

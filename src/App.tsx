@@ -179,7 +179,7 @@ export default function App() {
 
   return (
     <StageContext.Provider value={stage}>
-      <div className="fixed inset-0 overflow-hidden bg-[#DCE6EE]">
+      <div className="fixed inset-0 overflow-hidden bg-paper">
         <div className="absolute inset-0 z-0" dir="ltr">
           <GameMap
             scene={scene}

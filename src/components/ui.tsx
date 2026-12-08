@@ -50,10 +50,10 @@ export function Button({
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; children: ReactNode }) {
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-base font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep';
+    'inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-base font-bold tracking-wide transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep';
   const styles: Record<Variant, string> = {
-    primary: 'bg-olive text-white shadow-md shadow-olive/25 hover:bg-olive-dark',
-    secondary: 'bg-white text-ink ring-1 ring-ink/10 hover:bg-sand/60',
+    primary: 'bg-ink text-cream shadow-sm shadow-ink/30 hover:bg-ink/90',
+    secondary: 'bg-white text-ink ring-1 ring-ink/30 hover:bg-sand/60',
     ghost: 'text-ink/70 hover:bg-ink/5',
   };
   return (
@@ -83,7 +83,7 @@ export function Chip({
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-deep ${
         active ? 'text-white shadow-sm' : 'bg-white/70 text-ink/70 ring-1 ring-ink/10 hover:bg-white'
       }`}
-      style={active ? { backgroundColor: color ?? '#1F2937' } : undefined}
+      style={active ? { backgroundColor: color ?? '#2A2118' } : undefined}
     >
       {children}
     </button>
@@ -125,5 +125,15 @@ export function Segmented<T extends string | number>({
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
-  return <h3 className="mb-2 text-xs font-bold tracking-wide text-ink/55">{children}</h3>;
+  return <h3 className="eq-caps mb-2 text-xs font-bold text-terra">{children}</h3>;
+}
+
+/** A printed rule with a diamond in the middle. */
+export function Ornament({ className = '' }: { className?: string }) {
+  return (
+    <svg aria-hidden width="120" height="10" viewBox="0 0 120 10" className={`block text-ink ${className}`}>
+      <path d="M0 5H50M70 5H120" stroke="currentColor" strokeWidth="0.8" />
+      <rect x="56" y="1" width="8" height="8" transform="rotate(45 60 5)" fill="currentColor" />
+    </svg>
+  );
 }

@@ -49,7 +49,7 @@ function useLazy<T>(enabled: boolean, load: () => Promise<T>): T | null {
 const toLatLng = (c: Coords) => c.map(([lng, lat]) => [lat, lng] as [number, number]);
 
 const labelCache = new Map<string, L.DivIcon>();
-function textIcon(text: string, kind: 'tribe' | 'country', color = '#1F2937') {
+function textIcon(text: string, kind: 'tribe' | 'country', color = '#2A2118') {
   const key = `${kind}-${text}-${color}`;
   let icon = labelCache.get(key);
   if (!icon) {
@@ -90,7 +90,7 @@ export function Overlays({ prefs }: { prefs: OverlayPrefs }) {
           bubblingMouseEvents
           attribution="נחלים: &copy; OpenStreetMap contributors"
           pathOptions={{
-            color: '#2B6CB0',
+            color: '#2F5470',
             weight: s.properties.major ? 2.6 : 1.8,
             opacity: 0.85,
             lineCap: 'round',

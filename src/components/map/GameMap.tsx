@@ -66,7 +66,7 @@ export function GameMap({ scene, view, layerId, onMapClick, onPendingMove, onPin
 
   return (
     <MapContainer
-      className={`h-full w-full ${clickable ? 'eq-map--clickable' : ''}`}
+      className={`h-full w-full ${clickable ? 'eq-map--clickable' : ''} ${layer.id === 'satellite' ? '' : 'eq-map--antique'}`}
       bounds={ISRAEL_BOUNDS}
       minZoom={MIN_ZOOM}
       maxZoom={MAX_ZOOM}
@@ -152,7 +152,7 @@ function SceneLayer({
       return (
         <Marker
           position={[scene.target.lat, scene.target.lng]}
-          icon={pinIcon({ color: '#1F2937', drop: true, size: 40 })}
+          icon={pinIcon({ color: '#2A2118', drop: true, size: 40 })}
           interactive={false}
         />
       );
@@ -176,7 +176,7 @@ function SceneLayer({
 
 function AnchorMarker({ anchor }: { anchor: MapAnchor }) {
   return (
-    <Marker position={[anchor.lat, anchor.lng]} icon={dotIcon('#374151', 9, 'anchor')} interactive={false}>
+    <Marker position={[anchor.lat, anchor.lng]} icon={dotIcon('#4A3D2E', 9, 'anchor')} interactive={false}>
       <Tooltip permanent direction="bottom" offset={[0, 4]} className="eq-tooltip eq-tooltip--anchor">
         {anchor.name}
       </Tooltip>
@@ -276,7 +276,7 @@ function PickLayer({ options, onPinClick }: { options: Location[]; onPinClick?: 
         <Marker
           key={o.id}
           position={[o.lat, o.lng]}
-          icon={cachedPin('#1F2937', undefined, 38)}
+          icon={cachedPin('#2A2118', undefined, 38)}
           zIndexOffset={i}
           eventHandlers={{ click: () => onPinClick?.(o.id) }}
           title="בחרו את הסיכה הזאת"
@@ -293,10 +293,10 @@ function PickResult({ options, target, chosenId }: { options: Location[]; target
       {options
         .filter((o) => o.id !== target.id && o.id !== chosenId)
         .map((o) => (
-          <Marker key={o.id} position={[o.lat, o.lng]} icon={cachedPin('#9CA3AF', undefined, 28)} interactive={false} opacity={0.55} />
+          <Marker key={o.id} position={[o.lat, o.lng]} icon={cachedPin('#A39478', undefined, 28)} interactive={false} opacity={0.55} />
         ))}
       {wrong && (
-        <Marker position={[wrong.lat, wrong.lng]} icon={cachedPin('#B03A2E', wrong.category, 32)} interactive={false}>
+        <Marker position={[wrong.lat, wrong.lng]} icon={cachedPin('#8C2A1E', wrong.category, 32)} interactive={false}>
           <Tooltip permanent direction="top" className="eq-tooltip eq-tooltip--muted">
             {wrong.name}
           </Tooltip>
@@ -414,7 +414,7 @@ function IdentifyResult({ answer, chosen }: { answer: Answer; chosen?: Location 
       {chosen && !answer.correct && (
         <Marker
           position={[chosen.lat, chosen.lng]}
-          icon={pinIcon({ color: '#9CA3AF', category: chosen.category, size: 28 })}
+          icon={pinIcon({ color: '#A39478', category: chosen.category, size: 28 })}
           interactive={false}
         >
           <Tooltip permanent direction="top" className="eq-tooltip eq-tooltip--muted">

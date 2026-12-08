@@ -116,13 +116,13 @@ export function PracticeSession({ practice, toleranceKm, pinpointView, identifyZ
           <div className="flex items-center gap-3">
             <span
               className={`eq-pop flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white ${
-                correct ? 'bg-olive' : 'bg-[#C2543A]'
+                correct ? 'bg-olive' : 'bg-[#A4472F]'
               }`}
             >
               {correct ? <CheckCircle2 size={24} aria-hidden /> : <RotateCcw size={22} aria-hidden />}
             </span>
             <div className="min-w-0">
-              <h2 className={`text-xl leading-tight font-extrabold ${correct ? 'text-olive' : 'text-[#C2543A]'}`}>
+              <h2 className={`text-xl leading-tight font-extrabold ${correct ? 'text-olive' : 'text-[#A4472F]'}`}>
                 {correct ? 'נכון!' : 'לא בדיוק'}
               </h2>
               <p className="text-sm text-ink/65">{sub}</p>
@@ -168,7 +168,7 @@ export function PracticeSession({ practice, toleranceKm, pinpointView, identifyZ
         }
       }}
     >
-      <Lightbulb size={16} className="text-[#C9A227]" aria-hidden />
+      <Lightbulb size={16} className="text-[#9A7B3C]" aria-hidden />
       רמז
     </Button>
   );

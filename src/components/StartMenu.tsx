@@ -108,7 +108,7 @@ export function StartMenu({ settings, onChange, stats, onStart, onResetStats, le
             <Chip
               key={r}
               active={!allRegions && settings.regions.includes(r)}
-              color="#2B5B84"
+              color="#2F5470"
               onClick={() =>
                 update({ regions: allRegions ? [r] : toggle(settings.regions, r, [...REGION_ORDER]) })
               }
@@ -194,7 +194,7 @@ export function StartMenu({ settings, onChange, stats, onStart, onResetStats, le
           <Stat
             label="שיא במצב הזה"
             value={best ? best.toLocaleString('he-IL') : '—'}
-            icon={<Trophy size={14} className="text-[#C9A227]" aria-hidden />}
+            icon={<Trophy size={14} className="text-[#9A7B3C]" aria-hidden />}
           />
           <Stat label="מרחק ממוצע הכי טוב" value={stats.bestAvgKm !== null ? formatKm(stats.bestAvgKm) : '—'} />
         </div>
@@ -205,7 +205,7 @@ export function StartMenu({ settings, onChange, stats, onStart, onResetStats, le
                 למחוק את כל הנתונים?
                 <button
                   type="button"
-                  className="rounded-lg bg-[#B03A2E] px-2 py-1 font-bold text-white"
+                  className="rounded-lg bg-[#8C2A1E] px-2 py-1 font-bold text-white"
                   onClick={() => {
                     onResetStats();
                     setConfirmReset(false);

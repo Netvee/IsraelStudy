@@ -1,16 +1,27 @@
 @import 'tailwindcss';
 
-/* ---------- Design tokens: "Land of Israel" field palette ---------- */
+/* ---------- Design tokens: "antique atlas" – engraved ink on old paper ---------- */
 @theme {
-  --font-sans: 'Heebo', 'Assistant', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Bona Nova', 'Frank Ruhl Libre', 'David', Georgia, serif;
 
-  --color-cream: #faf8f5; /* card background */
-  --color-ink: #1f2937; /* primary text – charcoal */
-  --color-olive: #4a6b4e; /* success / settlements */
-  --color-olive-dark: #3d5a41;
-  --color-terra: #c26d4a; /* history & Bible */
-  --color-deep: #2b5b84; /* streams & springs */
-  --color-sand: #e9e2d6;
+  --color-cream: #f7f0de; /* card paper */
+  --color-paper: #f1e8d3; /* page paper */
+  --color-white: #fcf8ee; /* "white" is a lighter paper, never pure white */
+  --color-ink: #2a2118; /* engraving ink */
+  --color-olive: #4f6b3a; /* learned / success */
+  --color-olive-dark: #3e5530;
+  --color-terra: #8c2a1e; /* rubric red: accents, seals */
+  --color-deep: #2f5470; /* water, hints */
+  --color-sand: #e6dac0;
+  --color-gold: #9a7b3c;
+
+  /* Square, printed corners instead of soft app bubbles */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 5px;
 }
 
 html,
@@ -23,42 +34,107 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--color-ink);
-  background: #dce6ee;
+  background: var(--color-paper);
+  /* Bona Nova defaults to old-style figures (0 looks like o); scores and counts read better lining. */
+  font-feature-settings: 'lnum' 1;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
   touch-action: manipulation;
 }
 
-/* Floating translucent cards */
+/* Paper cards with a printed double rule */
 .glass {
-  background: color-mix(in srgb, var(--color-cream) 88%, transparent);
-  backdrop-filter: blur(14px) saturate(1.15);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  background: var(--color-cream);
+  border: 1px solid var(--color-ink);
   box-shadow:
-    0 10px 30px -10px rgb(31 41 55 / 0.28),
-    0 2px 6px rgb(31 41 55 / 0.08);
-  border: 1px solid rgb(255 255 255 / 0.6);
+    inset 0 0 0 3px var(--color-cream),
+    inset 0 0 0 4px rgb(42 33 24 / 0.5),
+    0 8px 22px -10px rgb(42 33 24 / 0.45);
+}
+
+/* Cartouche: the framed title of an old map */
+.eq-cartouche {
+  position: relative;
+  background: var(--color-cream);
+  border: 3px double var(--color-ink);
+  box-shadow: 0 6px 16px -8px rgb(42 33 24 / 0.45);
+}
+.eq-cartouche::before,
+.eq-cartouche::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: var(--color-ink);
+  transform: rotate(45deg);
+}
+.eq-cartouche::before {
+  right: -6px;
+}
+.eq-cartouche::after {
+  left: -6px;
+}
+
+/* Spaced capitals, as engraved on maps */
+.eq-caps {
+  letter-spacing: 0.18em;
+}
+
+/* Red drop cap at the start of a description */
+.eq-dropcap::first-letter {
+  float: right;
+  font-size: 3.1em;
+  line-height: 0.82;
+  font-weight: 700;
+  margin: 0.08em 0 0 0.12em;
+  color: var(--color-terra);
+}
+
+/* Wax seal */
+.eq-seal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%), var(--color-terra);
+  color: var(--color-cream);
+  box-shadow: 0 3px 7px rgb(42 33 24 / 0.4);
+}
+.eq-seal::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgb(247 240 222 / 0.65);
 }
 
 .eq-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgb(31 41 55 / 0.2) transparent;
+  scrollbar-color: rgb(42 33 24 / 0.25) transparent;
   -webkit-overflow-scrolling: touch;
 }
 
 /* ---------- Leaflet tweaks ---------- */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #dce6ee;
+  font-feature-settings: 'lnum' 1;
+  background: var(--color-paper);
+}
+/* Old-paper tint on the drawn base maps (not on satellite photos) */
+.eq-map--antique .leaflet-tile-pane {
+  filter: sepia(0.5) saturate(0.85) hue-rotate(-6deg) contrast(1.06);
 }
 .eq-map--clickable.leaflet-container {
   cursor: crosshair;
 }
 .leaflet-control-attribution {
   font-size: 10px;
-  background: rgb(250 248 245 / 0.75) !important;
-  border-radius: 8px 0 0 0;
+  background: rgb(247 240 222 / 0.8) !important;
+  border-radius: 0;
 }
 /*
  * Seams between tiles at fractional zoom: Leaflet's `plus-lighter` blend turns the anti-aliased
@@ -84,10 +160,11 @@ body {
   position: absolute;
   inset: 0;
   background: var(--pin);
-  border: 2.5px solid #fff;
+  border: 2px solid var(--color-cream);
+  outline: 1px solid rgb(42 33 24 / 0.55);
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
-  box-shadow: 0 4px 10px rgb(0 0 0 / 0.35);
+  box-shadow: 0 3px 7px rgb(42 33 24 / 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -150,16 +227,16 @@ body {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--color-ink);
-  border: 3px solid #fff;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+  background: var(--color-terra);
+  border: 3px solid var(--color-cream);
+  box-shadow: 0 0 0 1px var(--color-ink), 0 2px 6px rgb(0 0 0 / 0.35);
 }
 .eq-guess--pending::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: rgb(31 41 55 / 0.35);
+  background: rgb(140 42 30 / 0.35);
   animation: eq-pulse 1.4s ease-out infinite;
 }
 .eq-guess--pending {
@@ -196,11 +273,11 @@ body {
   white-space: nowrap;
   background: var(--badge);
   color: #fff;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 2px solid #fff;
+  padding: 3px 11px;
+  border-radius: 2px;
+  border: 2px solid var(--color-cream);
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
   direction: rtl;
   animation: eq-badge-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
@@ -223,33 +300,42 @@ body {
   border-radius: 50%;
   background: var(--pin);
   color: #fff;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2.5px solid #fff;
+  border: 2px solid var(--color-cream);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
   cursor: pointer;
 }
 
-/* Tooltips */
+/* Tooltips: engraved place names with a paper halo, no speech bubble */
 .leaflet-tooltip.eq-tooltip {
   direction: rtl;
   font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
   color: var(--color-ink);
-  background: var(--color-cream);
+  background: transparent;
   border: none;
-  border-radius: 10px;
-  padding: 4px 10px;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  border-radius: 0;
+  padding: 0 4px;
+  box-shadow: none;
+  text-shadow:
+    0 0 2px #f7f0de,
+    0 0 4px #f7f0de,
+    0 0 7px #f7f0de,
+    0 0 10px rgb(247 240 222 / 0.9);
+}
+.leaflet-tooltip.eq-tooltip::before {
+  display: none;
 }
 .leaflet-tooltip.eq-tooltip--muted {
-  font-weight: 600;
-  font-size: 12px;
-  color: rgb(31 41 55 / 0.7);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  color: #4a3d2e;
 }
 
 /* ---------- UI animations ---------- */
@@ -317,8 +403,8 @@ body {
   height: var(--dot);
   border-radius: 50%;
   background: var(--pin);
-  border: 2px solid #fff;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  border: 2px solid var(--color-cream);
+  box-shadow: 0 0 0 1px rgb(42 33 24 / 0.6), 0 1px 3px rgb(0 0 0 / 0.3);
 }
 .eq-dot--anchor::before {
   border-radius: 3px;
@@ -329,22 +415,16 @@ body {
   cursor: pointer;
 }
 .leaflet-tooltip.eq-tooltip--anchor {
-  font-weight: 600;
+  font-weight: 400;
   font-size: 12px;
-  color: #fff;
-  background: rgb(31 41 55 / 0.72);
-  box-shadow: none;
-  padding: 2px 8px;
+  letter-spacing: 0.16em;
+  color: #5e5140;
 }
 .leaflet-tooltip.eq-tooltip--anchor::before {
   display: none;
 }
 .leaflet-tooltip.eq-tooltip--good {
-  background: #4a6b4e;
-  color: #fff;
-}
-.leaflet-tooltip.eq-tooltip--good::before {
-  border-top-color: #4a6b4e;
+  color: var(--color-olive-dark);
 }
 .eq-faded {
   opacity: 0.45;
@@ -358,15 +438,16 @@ body {
   direction: rtl;
   pointer-events: none;
   font-family: var(--font-sans);
+  letter-spacing: 0.12em;
 }
 .eq-area-label--tribe {
-  font-weight: 900;
+  font-weight: 700;
   font-size: 15px;
   color: color-mix(in srgb, var(--c) 75%, #000);
   text-shadow:
-    0 0 3px #fff,
-    0 0 6px #fff,
-    0 0 10px rgb(255 255 255 / 0.8);
+    0 0 3px #f7f0de,
+    0 0 6px #f7f0de,
+    0 0 10px rgb(247 240 222 / 0.8);
 }
 .eq-area-label--country {
   font-weight: 700;
@@ -374,11 +455,11 @@ body {
   letter-spacing: 0.08em;
   color: rgb(122 46 82 / 0.85);
   text-shadow:
-    0 0 3px #fff,
-    0 0 6px #fff;
+    0 0 3px #f7f0de,
+    0 0 6px #f7f0de;
 }
 .leaflet-tooltip.eq-tooltip--stream {
-  color: #2b6cb0;
+  color: var(--color-deep);
   font-size: 13px;
 }
 .eq-slide-down {

@@ -18,9 +18,10 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BrandHud } from '../components/FlowHud';
 import type { MapScene } from '../components/map/GameMap';
 import { Sheet } from '../components/Sheet';
-import { Button } from '../components/ui';
+import { Button, Ornament } from '../components/ui';
 import { sfx } from '../lib/audio';
 import { getUnit, isLessonUnlocked, LESSONS, nextLesson, UNITS, type Lesson, type Unit } from '../lib/curriculum';
+import { hebrewNumeral } from '../lib/meta';
 import { currentStreak, dueIds, MASTERED_BOX, nextDue, type Progress } from '../lib/progress';
 import { ALL_LOCATIONS, getLocation } from '../lib/questions';
 import { useMapScene, useStage } from '../stage';
@@ -85,8 +86,9 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
         wide
         header={
           <div>
-            <h2 className="text-xl font-extrabold text-ink">{firstTime ? 'ברוכים הבאים למסע!' : 'המסע שלכם'}</h2>
-            <p className="text-sm text-ink/60">
+            <h2 className="text-2xl font-bold text-ink">{firstTime ? 'ברוכים הבאים למסע' : 'יומן המסע שלכם'}</h2>
+            <Ornament className="my-1" />
+            <p className="text-sm text-ink/65">
               {firstTime
                 ? 'לומדים את הארץ בשיעורים קצרים, מתרגלים, חוזרים – ורק אז נבחנים'
                 : `למדתם ${learnedCount} מתוך ${ALL_LOCATIONS.length} מקומות`}
@@ -99,7 +101,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
           {!firstTime && (
             <div className="grid grid-cols-3 gap-2 text-center">
               <Stat icon={<BookOpen size={15} className="text-olive" />} value={learnedCount} label="נלמדו" />
-              <Stat icon={<Trophy size={15} className="text-[#C9A227]" />} value={mastered} label="בשליטה מלאה" />
+              <Stat icon={<Trophy size={15} className="text-[#9A7B3C]" />} value={mastered} label="בשליטה מלאה" />
               <Stat icon={<Flame size={15} className="text-terra" />} value={streak} label="ימים ברצף" />
             </div>
           )}
@@ -113,7 +115,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
             >
               <RotateCcw size={26} className="shrink-0" aria-hidden />
               <span className="min-w-0 flex-1">
-                <span className="block text-lg leading-tight font-extrabold">חזרה יומית</span>
+                <span className="block text-lg leading-tight font-bold">חזרה יומית</span>
                 <span className="block text-sm text-white/85">{due} מקומות מחכים לחזרה – כמה דקות בלבד</span>
               </span>
               <ArrowLeft size={22} className="shrink-0" aria-hidden />
@@ -123,11 +125,11 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
           {/* Next lesson */}
           {next ? (
             <div className="rounded-2xl bg-white/80 p-4 ring-1 ring-ink/5">
-              <p className="mb-0.5 flex items-center gap-1.5 text-xs font-bold text-olive">
-                <Sparkles size={14} aria-hidden />
+              <p className="eq-caps mb-1 flex items-center gap-1.5 text-xs font-bold text-terra">
+                <Sparkles size={13} aria-hidden />
                 {firstTime ? 'מתחילים כאן' : 'השיעור הבא'}
               </p>
-              <h3 className="text-lg leading-tight font-extrabold text-ink">
+              <h3 className="text-xl leading-tight font-bold text-ink">
                 {getUnit(next.unitId)!.title} · {next.title}
               </h3>
               <p className="mt-1 text-sm text-ink/60">
@@ -140,7 +142,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
             </div>
           ) : (
             <div className="rounded-2xl bg-olive/10 p-4 text-center">
-              <p className="text-lg font-extrabold text-olive">סיימתם את כל מסלול הלימוד! 🎉</p>
+              <p className="text-lg font-bold text-olive">סיימתם את כל מסלול הלימוד!</p>
               <p className="text-sm text-ink/65">המשיכו בחזרות ובמבחנים כדי לשמור על הידע.</p>
             </div>
           )}
@@ -170,7 +172,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
 
           {/* The path */}
           <div>
-            <h3 className="mb-2 text-xs font-bold tracking-wide text-ink/55">מסלול הלימוד</h3>
+            <h3 className="eq-caps mb-2 text-xs font-bold text-terra">מסלול הלימוד</h3>
             <div className="space-y-2">
               {UNITS.map((u, i) => (
                 <UnitCard
@@ -196,7 +198,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
                   למחוק את כל ההתקדמות?
                   <button
                     type="button"
-                    className="rounded-lg bg-[#B03A2E] px-2 py-1 font-bold text-white"
+                    className="rounded-lg bg-[#8C2A1E] px-2 py-1 font-bold text-white"
                     onClick={() => {
                       onReset();
                       setConfirmReset(false);
@@ -268,7 +270,7 @@ function UnitCard({
             all ? 'bg-olive text-white' : locked ? 'bg-ink/10 text-ink/40' : 'bg-sand text-ink'
           }`}
         >
-          {all ? <Check size={18} aria-hidden /> : locked ? <Lock size={15} aria-hidden /> : number}
+          {all ? <Check size={18} aria-hidden /> : locked ? <Lock size={15} aria-hidden /> : hebrewNumeral(number)}
         </span>
         <span className="min-w-0 flex-1">
           <span className={`block leading-tight font-extrabold ${locked ? 'text-ink/50' : 'text-ink'}`}>{unit.title}</span>

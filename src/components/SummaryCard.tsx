@@ -9,7 +9,7 @@ export function SummaryHeader({ summary }: { summary: RoundSummary }) {
   const pct = summary.maxScore ? Math.round((summary.totalScore / summary.maxScore) * 100) : 0;
   return (
     <div className="flex items-center gap-3">
-      <span className="eq-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#C9A227] text-white shadow-md">
+      <span className="eq-pop flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#9A7B3C] text-white shadow-md">
         <Trophy size={26} aria-hidden />
       </span>
       <div className="min-w-0 flex-1">
