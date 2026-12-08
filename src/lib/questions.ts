@@ -8,9 +8,10 @@ export const ALL_LOCATIONS = rawLocations as Location[];
 const BY_ID = new Map(ALL_LOCATIONS.map((l) => [l.id, l]));
 export const getLocation = (id: string) => BY_ID.get(id);
 
-export function filterPool(settings: RoundSettings): Location[] {
+export function filterPool(settings: RoundSettings, learned?: ReadonlySet<string>): Location[] {
   return ALL_LOCATIONS.filter(
     (l) =>
+      (!settings.learnedOnly || !learned || learned.has(l.id)) &&
       settings.categories.includes(l.category) &&
       settings.regions.includes(l.region) &&
       (settings.difficulty === 'all' || l.difficulty === settings.difficulty),

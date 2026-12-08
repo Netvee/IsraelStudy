@@ -18,10 +18,14 @@ const PIN_HEADROOM = 58;
 export const MIN_ZOOM = 5.5;
 export const MAX_ZOOM = 14;
 
-export type MapView =
-  | { kind: 'country'; nonce: number }
-  | { kind: 'point'; point: LatLng; zoom: number; nonce: number }
-  | { kind: 'bounds'; points: LatLng[]; maxZoom?: number; nonce: number };
+/** What part of the map to show. */
+export type ViewSpec =
+  | { kind: 'country' }
+  | { kind: 'point'; point: LatLng; zoom: number }
+  | { kind: 'bounds'; points: LatLng[]; maxZoom?: number };
+
+/** A view request; `nonce` makes every request a new instruction, even with identical coordinates. */
+export type MapView = ViewSpec & { nonce: number };
 
 interface Padding {
   topLeft: L.Point;

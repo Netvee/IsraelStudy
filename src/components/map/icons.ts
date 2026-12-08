@@ -77,3 +77,38 @@ export function badgeIcon(text: string, color: string) {
     html: `<div class="eq-badge" style="--badge:${color}">${text}</div>`,
   });
 }
+
+const dotCache = new Map<string, L.DivIcon>();
+
+/**
+ * Small coloured dot with a generous invisible hit area (good for fingers), used for the atlas,
+ * the "places you've learned" map and the reference cities.
+ */
+export function dotIcon(color: string, size = 12, variant: 'place' | 'anchor' = 'place') {
+  const key = `${color}-${size}-${variant}`;
+  let icon = dotCache.get(key);
+  if (!icon) {
+    icon = L.divIcon({
+      className: 'eq-marker',
+      iconSize: [30, 30],
+      iconAnchor: [15, 15],
+      tooltipAnchor: [0, -8],
+      html: `<div class="eq-dot eq-dot--${variant}" style="--pin:${color};--dot:${size}px"></div>`,
+    });
+    dotCache.set(key, icon);
+  }
+  return icon;
+}
+
+const pinCache = new Map<string, L.DivIcon>();
+
+/** Cached variant of pinIcon for lists of markers, so React-Leaflet doesn't reset icons on every render. */
+export function cachedPin(color: string, category?: Category, size = 34) {
+  const key = `${color}-${category ?? 'q'}-${size}`;
+  let icon = pinCache.get(key);
+  if (!icon) {
+    icon = pinIcon({ color, category, size });
+    pinCache.set(key, icon);
+  }
+  return icon;
+}

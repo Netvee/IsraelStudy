@@ -60,6 +60,15 @@ body {
   background: rgb(250 248 245 / 0.75) !important;
   border-radius: 8px 0 0 0;
 }
+/*
+ * Seams between tiles at fractional zoom: Leaflet's `plus-lighter` blend turns the anti-aliased
+ * overlap into thin bright lines. Normal blending plus half a pixel of overlap hides them.
+ */
+.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+  width: 256.5px !important;
+  height: 256.5px !important;
+}
 .eq-marker {
   background: none;
   border: none;
@@ -292,4 +301,51 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Dots: atlas, learned places, reference cities */
+.eq-dot {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eq-dot::before {
+  content: '';
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--pin);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.eq-dot--anchor::before {
+  border-radius: 3px;
+  border-width: 1.5px;
+}
+.leaflet-interactive .eq-dot,
+.eq-dot--click {
+  cursor: pointer;
+}
+.leaflet-tooltip.eq-tooltip--anchor {
+  font-weight: 600;
+  font-size: 12px;
+  color: #fff;
+  background: rgb(31 41 55 / 0.72);
+  box-shadow: none;
+  padding: 2px 8px;
+}
+.leaflet-tooltip.eq-tooltip--anchor::before {
+  display: none;
+}
+.leaflet-tooltip.eq-tooltip--good {
+  background: #4a6b4e;
+  color: #fff;
+}
+.leaflet-tooltip.eq-tooltip--good::before {
+  border-top-color: #4a6b4e;
+}
+.eq-faded {
+  opacity: 0.45;
 }

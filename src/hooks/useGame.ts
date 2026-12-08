@@ -77,8 +77,8 @@ export function useGame(initialSettings: RoundSettings) {
     saveStats(next);
   }, []);
 
-  const start = useCallback((settings: RoundSettings, review = false) => {
-    let pool = filterPool(settings);
+  const start = useCallback((settings: RoundSettings, review = false, learned?: ReadonlySet<string>) => {
+    let pool = filterPool(settings, learned);
     let weak: Location[] | null = null;
     if (review) {
       weak = weakLocations(statsRef.current.mistakes);

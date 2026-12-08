@@ -35,6 +35,8 @@ export interface RoundSettings {
   regions: RegionId[];
   difficulty: DifficultyFilter;
   length: RoundLength;
+  /** Only places already learned in the lessons. */
+  learnedOnly?: boolean;
 }
 
 /** Outcome tier of a single answer – drives colours, sounds and copy. */

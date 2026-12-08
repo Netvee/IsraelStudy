@@ -4,7 +4,7 @@ import type L from 'leaflet';
 import { formatKm, midpoint } from '../../lib/geo';
 import { CATEGORIES, QUALITY_META } from '../../lib/meta';
 import type { Answer, LatLng, Location } from '../../types';
-import { badgeIcon, guessIcon, numberIcon, pinIcon } from './icons';
+import { badgeIcon, cachedPin, dotIcon, guessIcon, numberIcon, pinIcon } from './icons';
 import { getBaseLayer } from './tileLayers';
 import {
   applyView,
@@ -15,13 +15,34 @@ import {
   type MapView,
 } from './viewport';
 
+/** A reference city drawn on the map to help orientation. */
+export interface MapAnchor {
+  name: string;
+  lat: number;
+  lng: number;
+}
+
 export type MapScene =
   | { kind: 'idle' }
-  | { kind: 'pinpoint-question'; pending: LatLng | null }
+  | { kind: 'pinpoint-question'; pending: LatLng | null; anchor?: MapAnchor }
   | { kind: 'identify-question'; target: Location }
   | { kind: 'pinpoint-result'; answer: Answer }
   | { kind: 'identify-result'; answer: Answer; chosen?: Location }
-  | { kind: 'summary'; answers: Answer[] };
+  | { kind: 'summary'; answers: Answer[] }
+  /** Lesson: introduce one place, with the ones already met and a reference city. */
+  | { kind: 'learn'; current: Location; others: Location[]; anchor?: MapAnchor }
+  /** A set of places: tear-drop pins with names (lesson recap) or small dots (atlas, home). */
+  | {
+      kind: 'places';
+      places: Location[];
+      style: 'pins' | 'dots';
+      labels: boolean;
+      selectedId?: string;
+      interactive?: boolean;
+    }
+  /** "Which pin is X?" – identical pins, tap one. */
+  | { kind: 'pick-question'; options: Location[] }
+  | { kind: 'pick-result'; options: Location[]; target: Location; chosenId: string };
 
 interface GameMapProps {
   scene: MapScene;
@@ -29,14 +50,16 @@ interface GameMapProps {
   layerId: string;
   onMapClick?: (p: LatLng) => void;
   onPendingMove?: (p: LatLng) => void;
+  onPinClick?: (id: string) => void;
 }
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function GameMap({ scene, view, layerId, onMapClick, onPendingMove }: GameMapProps) {
+export function GameMap({ scene, view, layerId, onMapClick, onPendingMove, onPinClick }: GameMapProps) {
   const layer = getBaseLayer(layerId);
   const clickable = scene.kind === 'pinpoint-question';
+  const tapPins = scene.kind === 'pick-question' || (scene.kind === 'places' && !!scene.interactive);
 
   return (
     <MapContainer
@@ -47,7 +70,7 @@ export function GameMap({ scene, view, layerId, onMapClick, onPendingMove }: Gam
       zoomSnap={0.25}
       zoomDelta={0.5}
       zoomControl={false}
-      doubleClickZoom={!clickable}
+      doubleClickZoom={!clickable && !tapPins}
       worldCopyJump={false}
       attributionControl
     >
@@ -59,10 +82,20 @@ export function GameMap({ scene, view, layerId, onMapClick, onPendingMove }: Gam
         maxZoom={MAX_ZOOM}
       />
       <ViewController view={view} />
+      {import.meta.env.DEV && <DevHook />}
       <ClickHandler enabled={clickable} onClick={onMapClick} />
-      <SceneLayer scene={scene} onPendingMove={onPendingMove} />
+      <SceneLayer scene={scene} onPendingMove={onPendingMove} onPinClick={onPinClick} />
     </MapContainer>
   );
+}
+
+/** Development only: lets automated tests reach the map (stripped from production builds). */
+function DevHook() {
+  const map = useMap();
+  useEffect(() => {
+    (window as unknown as { __eqMap?: L.Map }).__eqMap = map;
+  }, [map]);
+  return null;
 }
 
 function ViewController({ view }: { view: MapView }) {
@@ -95,15 +128,22 @@ function ClickHandler({ enabled, onClick }: { enabled: boolean; onClick?: (p: La
 function SceneLayer({
   scene,
   onPendingMove,
+  onPinClick,
 }: {
   scene: MapScene;
   onPendingMove?: (p: LatLng) => void;
+  onPinClick?: (id: string) => void;
 }) {
   switch (scene.kind) {
     case 'idle':
       return null;
     case 'pinpoint-question':
-      return scene.pending ? <PendingGuess point={scene.pending} onMove={onPendingMove} /> : null;
+      return (
+        <>
+          {scene.anchor && <AnchorMarker anchor={scene.anchor} />}
+          {scene.pending && <PendingGuess point={scene.pending} onMove={onPendingMove} />}
+        </>
+      );
     case 'identify-question':
       return (
         <Marker
@@ -118,7 +158,159 @@ function SceneLayer({
       return <IdentifyResult answer={scene.answer} chosen={scene.chosen} />;
     case 'summary':
       return <SummaryLayer answers={scene.answers} />;
+    case 'learn':
+      return <LearnLayer current={scene.current} others={scene.others} anchor={scene.anchor} />;
+    case 'places':
+      // Remount when the label mode changes: Leaflet can't switch a tooltip between permanent and hover.
+      return <PlacesLayer key={`${scene.style}-${scene.labels}`} scene={scene} onPinClick={onPinClick} />;
+    case 'pick-question':
+      return <PickLayer options={scene.options} onPinClick={onPinClick} />;
+    case 'pick-result':
+      return <PickResult options={scene.options} target={scene.target} chosenId={scene.chosenId} />;
   }
+}
+
+function AnchorMarker({ anchor }: { anchor: MapAnchor }) {
+  return (
+    <Marker position={[anchor.lat, anchor.lng]} icon={dotIcon('#374151', 9, 'anchor')} interactive={false}>
+      <Tooltip permanent direction="bottom" offset={[0, 4]} className="eq-tooltip eq-tooltip--anchor">
+        {anchor.name}
+      </Tooltip>
+    </Marker>
+  );
+}
+
+function LearnLayer({ current, others, anchor }: { current: Location; others: Location[]; anchor?: MapAnchor }) {
+  const icon = useMemo(
+    () => pinIcon({ color: CATEGORIES[current.category].color, category: current.category, drop: true, size: 42 }),
+    [current],
+  );
+  return (
+    <>
+      {anchor && <AnchorMarker anchor={anchor} />}
+      {others.map((o) => (
+        <Marker
+          key={o.id}
+          position={[o.lat, o.lng]}
+          icon={cachedPin(CATEGORIES[o.category].color, o.category, 26)}
+          interactive={false}
+          opacity={0.8}
+        >
+          <Tooltip permanent direction="top" className="eq-tooltip eq-tooltip--muted">
+            {o.name}
+          </Tooltip>
+        </Marker>
+      ))}
+      <Marker key={current.id} position={[current.lat, current.lng]} icon={icon} interactive={false} zIndexOffset={800}>
+        <Tooltip permanent direction="top" className="eq-tooltip">
+          {current.name}
+        </Tooltip>
+      </Marker>
+    </>
+  );
+}
+
+function PlacesLayer({
+  scene,
+  onPinClick,
+}: {
+  scene: Extract<MapScene, { kind: 'places' }>;
+  onPinClick?: (id: string) => void;
+}) {
+  const { places, style, labels, selectedId, interactive } = scene;
+  return (
+    <>
+      {places.map((p) => {
+        const color = CATEGORIES[p.category].color;
+        const selected = p.id === selectedId;
+        const handlers = interactive && onPinClick ? { click: () => onPinClick(p.id) } : undefined;
+        if (selected) {
+          return (
+            <Marker
+              key={`${p.id}-sel`}
+              position={[p.lat, p.lng]}
+              icon={pinIcon({ color, category: p.category, drop: true, size: 40 })}
+              zIndexOffset={1000}
+              eventHandlers={handlers}
+              interactive={!!handlers}
+            >
+              <Tooltip permanent direction="top" className="eq-tooltip">
+                {p.name}
+              </Tooltip>
+            </Marker>
+          );
+        }
+        return (
+          <Marker
+            key={p.id}
+            position={[p.lat, p.lng]}
+            icon={style === 'pins' ? cachedPin(color, p.category, 30) : dotIcon(color)}
+            eventHandlers={handlers}
+            interactive={!!handlers}
+            keyboard={false}
+          >
+            {(labels || interactive) && (
+              <Tooltip
+                permanent={labels}
+                direction="top"
+                className={`eq-tooltip ${style === 'dots' || places.length > 3 ? 'eq-tooltip--muted' : ''}`}
+              >
+                {p.name}
+              </Tooltip>
+            )}
+          </Marker>
+        );
+      })}
+    </>
+  );
+}
+
+function PickLayer({ options, onPinClick }: { options: Location[]; onPinClick?: (id: string) => void }) {
+  return (
+    <>
+      {options.map((o, i) => (
+        <Marker
+          key={o.id}
+          position={[o.lat, o.lng]}
+          icon={cachedPin('#1F2937', undefined, 38)}
+          zIndexOffset={i}
+          eventHandlers={{ click: () => onPinClick?.(o.id) }}
+          title="בחרו את הסיכה הזאת"
+        />
+      ))}
+    </>
+  );
+}
+
+function PickResult({ options, target, chosenId }: { options: Location[]; target: Location; chosenId: string }) {
+  const wrong = chosenId !== target.id ? options.find((o) => o.id === chosenId) : undefined;
+  return (
+    <>
+      {options
+        .filter((o) => o.id !== target.id && o.id !== chosenId)
+        .map((o) => (
+          <Marker key={o.id} position={[o.lat, o.lng]} icon={cachedPin('#9CA3AF', undefined, 28)} interactive={false} opacity={0.55} />
+        ))}
+      {wrong && (
+        <Marker position={[wrong.lat, wrong.lng]} icon={cachedPin('#B03A2E', wrong.category, 32)} interactive={false}>
+          <Tooltip permanent direction="top" className="eq-tooltip eq-tooltip--muted">
+            {wrong.name}
+          </Tooltip>
+        </Marker>
+      )}
+      <Marker
+        key={`t-${target.id}`}
+        position={[target.lat, target.lng]}
+        icon={pinIcon({ color: CATEGORIES[target.category].color, category: target.category, drop: true, size: 42 })}
+        interactive={false}
+        zIndexOffset={1000}
+      >
+        <Tooltip permanent direction="top" className="eq-tooltip eq-tooltip--good">
+          {target.name}
+        </Tooltip>
+      </Marker>
+    </>
+  );
 }
 
 function PendingGuess({ point, onMove }: { point: LatLng; onMove?: (p: LatLng) => void }) {

@@ -14,6 +14,7 @@ interface StartMenuProps {
   stats: Stats;
   onStart: (review: boolean) => void;
   onResetStats: () => void;
+  learned: ReadonlySet<string>;
 }
 
 function toggle<T>(list: T[], item: T, all: T[]): T[] {
@@ -22,9 +23,9 @@ function toggle<T>(list: T[], item: T, all: T[]): T[] {
   return [...list, item];
 }
 
-export function StartMenu({ settings, onChange, stats, onStart, onResetStats }: StartMenuProps) {
+export function StartMenu({ settings, onChange, stats, onStart, onResetStats, learned }: StartMenuProps) {
   const [confirmReset, setConfirmReset] = useState(false);
-  const poolSize = useMemo(() => filterPool(settings).length, [settings]);
+  const poolSize = useMemo(() => filterPool(settings, learned).length, [settings, learned]);
   const weakCount = Object.keys(stats.mistakes).length;
   const best = stats.bestScores[bestScoreKey(settings.mode, settings.length)];
 
@@ -53,6 +54,19 @@ export function StartMenu({ settings, onChange, stats, onStart, onResetStats }: 
           icon={<ListChecks size={22} />}
           title="זיהוי הפוך"
           text="מה המקום המסומן?"
+        />
+      </div>
+
+      <div>
+        <SectionTitle>אילו מקומות</SectionTitle>
+        <Segmented<'learned' | 'all'>
+          label="אילו מקומות"
+          value={settings.learnedOnly ? 'learned' : 'all'}
+          onChange={(v) => update({ learnedOnly: v === 'learned' })}
+          options={[
+            { value: 'learned', label: `מה שלמדתי (${learned.size})` },
+            { value: 'all', label: 'כל הארץ' },
+          ]}
         />
       </div>
 
@@ -151,7 +165,9 @@ export function StartMenu({ settings, onChange, stats, onStart, onResetStats }: 
               <strong className="text-ink">{poolSize}</strong> מקומות מתאימים לבחירה שלך
             </>
           ) : (
-            'אין מקומות שמתאימים לסינון – נסו להרחיב את הבחירה'
+            settings.learnedOnly && learned.size === 0
+              ? 'עוד לא למדתם מקומות – התחילו בשיעור הראשון, או בחרו "כל הארץ"'
+              : 'אין מקומות שמתאימים לסינון – נסו להרחיב את הבחירה'
           )}
         </p>
         <Button className="w-full text-lg" disabled={poolSize === 0} onClick={() => onStart(false)}>
