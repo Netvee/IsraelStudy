@@ -5,7 +5,9 @@ import { formatKm, midpoint } from '../../lib/geo';
 import { CATEGORIES, QUALITY_META } from '../../lib/meta';
 import type { Answer, LatLng, Location } from '../../types';
 import { badgeIcon, cachedPin, dotIcon, guessIcon, numberIcon, pinIcon } from './icons';
+import { Overlays } from './Overlays';
 import { getBaseLayer } from './tileLayers';
+import type { OverlayPrefs } from '../../lib/storage';
 import {
   applyView,
   clampCenter,
@@ -51,12 +53,13 @@ interface GameMapProps {
   onMapClick?: (p: LatLng) => void;
   onPendingMove?: (p: LatLng) => void;
   onPinClick?: (id: string) => void;
+  overlays: OverlayPrefs;
 }
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function GameMap({ scene, view, layerId, onMapClick, onPendingMove, onPinClick }: GameMapProps) {
+export function GameMap({ scene, view, layerId, onMapClick, onPendingMove, onPinClick, overlays }: GameMapProps) {
   const layer = getBaseLayer(layerId);
   const clickable = scene.kind === 'pinpoint-question';
   const tapPins = scene.kind === 'pick-question' || (scene.kind === 'places' && !!scene.interactive);
@@ -81,6 +84,7 @@ export function GameMap({ scene, view, layerId, onMapClick, onPendingMove, onPin
         maxNativeZoom={layer.maxNativeZoom}
         maxZoom={MAX_ZOOM}
       />
+      <Overlays prefs={overlays} />
       <ViewController view={view} />
       {import.meta.env.DEV && <DevHook />}
       <ClickHandler enabled={clickable} onClick={onMapClick} />

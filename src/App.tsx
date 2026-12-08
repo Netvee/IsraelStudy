@@ -18,7 +18,15 @@ import {
   saveProgress,
   type Progress,
 } from './lib/progress';
-import { loadAudioPrefs, loadMapLayer, saveAudioPrefs, saveMapLayer } from './lib/storage';
+import {
+  loadAudioPrefs,
+  loadMapLayer,
+  loadOverlays,
+  saveAudioPrefs,
+  saveMapLayer,
+  saveOverlays,
+  type OverlayId,
+} from './lib/storage';
 import { StageContext, type StageApi, type StageHandlers } from './stage';
 import type { LatLng } from './types';
 
@@ -36,6 +44,7 @@ export default function App() {
   const [progress, setProgress] = useState<Progress>(loadProgress);
   const [audio, setAudio] = useState(loadAudioPrefs);
   const [layerId, setLayerId] = useState(() => getBaseLayer(loadMapLayer() ?? DEFAULT_LAYER_ID).id);
+  const [overlays, setOverlays] = useState(loadOverlays);
   const [scene, setScene] = useState<MapScene>({ kind: 'idle' });
   const [view, setViewState] = useState<MapView>({ kind: 'country', nonce: 0 });
   const [hudSlot, setHudSlot] = useState<HTMLElement | null>(null);
@@ -124,6 +133,12 @@ export default function App() {
     saveMapLayer(id);
   };
 
+  const toggleOverlay = (id: OverlayId) => {
+    const next = { ...overlays, [id]: !overlays[id] };
+    setOverlays(next);
+    saveOverlays(next);
+  };
+
   /* ---------- screens ---------- */
   let screen;
   switch (route.kind) {
@@ -173,12 +188,13 @@ export default function App() {
             onMapClick={onMapClick}
             onPendingMove={onPendingMove}
             onPinClick={onPinClick}
+            overlays={overlays}
           />
         </div>
 
         <header
           id="hud"
-          className="pointer-events-none fixed inset-x-0 top-0 z-[1000] flex items-start gap-2 p-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] sm:p-3"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[1050] flex items-start gap-2 p-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] sm:p-3"
         >
           <div ref={setHudSlot} className="flex min-w-0 flex-1 items-start" />
           <div className="shrink-0">
@@ -189,6 +205,8 @@ export default function App() {
               onToggleSfx={toggleSfx}
               onToggleMusic={toggleMusic}
               onLayer={changeLayer}
+              overlays={overlays}
+              onToggleOverlay={toggleOverlay}
             />
           </div>
         </header>

@@ -10,6 +10,7 @@ const KEYS = {
   settings: 'eretz-quest:settings:v1',
   audio: 'eretz-quest:audio:v1',
   mapLayer: 'eretz-quest:map-layer:v1',
+  overlays: 'eretz-quest:overlays:v1',
 } as const;
 
 export interface LocationRecord {
@@ -175,4 +176,18 @@ export function loadMapLayer(): string | null {
 
 export function saveMapLayer(id: string) {
   write(KEYS.mapLayer, id);
+}
+
+/* ---------------- Optional map layers ---------------- */
+
+export type OverlayId = 'borders' | 'tribes' | 'streams';
+export type OverlayPrefs = Record<OverlayId, boolean>;
+
+export function loadOverlays(): OverlayPrefs {
+  const stored = read<Partial<OverlayPrefs>>(KEYS.overlays);
+  return { borders: !!stored?.borders, tribes: !!stored?.tribes, streams: !!stored?.streams };
+}
+
+export function saveOverlays(prefs: OverlayPrefs) {
+  write(KEYS.overlays, prefs);
 }
