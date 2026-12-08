@@ -6,6 +6,7 @@ import { CATEGORIES, QUALITY_META } from '../../lib/meta';
 import type { Answer, LatLng, Location } from '../../types';
 import { badgeIcon, cachedPin, dotIcon, guessIcon, numberIcon, pinIcon } from './icons';
 import { Overlays } from './Overlays';
+import { ProgressLayer } from './ProgressLayer';
 import { getBaseLayer } from './tileLayers';
 import type { OverlayPrefs } from '../../lib/storage';
 import {
@@ -41,6 +42,8 @@ export type MapScene =
       labels: boolean;
       selectedId?: string;
       interactive?: boolean;
+      /** Home screen: fade the world outside the land and wash the learned areas in colour. */
+      progress?: boolean;
     }
   /** "Which pin is X?" – identical pins, tap one. */
   | { kind: 'pick-question'; options: Location[] }
@@ -84,6 +87,7 @@ export function GameMap({ scene, view, layerId, onMapClick, onPendingMove, onPin
         maxNativeZoom={layer.maxNativeZoom}
         maxZoom={MAX_ZOOM}
       />
+      {scene.kind === 'places' && scene.progress && <ProgressLayer places={scene.places} />}
       <Overlays prefs={overlays} />
       <ViewController view={view} />
       {import.meta.env.DEV && <DevHook />}

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BrandHud } from '../components/FlowHud';
+import { MapLegend } from '../components/MapLegend';
 import type { MapScene } from '../components/map/GameMap';
 import { Sheet } from '../components/Sheet';
 import { Button, Ornament } from '../components/ui';
@@ -61,10 +62,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
     [progress.places],
   );
   const scene: MapScene = useMemo(
-    () =>
-      learnedPlaces.length
-        ? { kind: 'places', places: learnedPlaces, style: 'dots', labels: false, interactive: true }
-        : { kind: 'idle' },
+    () => ({ kind: 'places', places: learnedPlaces, style: 'dots', labels: false, interactive: true, progress: true }),
     [learnedPlaces],
   );
   useMapScene(scene, { onPinClick: () => {} });
@@ -82,6 +80,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
   return (
     <>
       <BrandHud />
+      <MapLegend />
       <Sheet
         wide
         header={

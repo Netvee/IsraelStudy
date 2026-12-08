@@ -3,6 +3,7 @@
  *   borders.json – the country's land borders (Natural Earth 1:10m, public domain)
  *   tribes.json  – the tribal territories (traditional maps based on the Book of Joshua – approximate)
  *   streams.json – major rivers and streams (© OpenStreetMap contributors, ODbL)
+ *   land.json    – outline of the land, used to fade everything outside it on the home map
  *
  * Usage:
  *   npm i --no-save @turf/turf
@@ -69,6 +70,10 @@ function landSegments(ring, others, tolKm = 0.6) {
 const outer = turf.union(turf.featureCollection([israel, westBankPoly]));
 const outerRing = outer.geometry.type === 'Polygon' ? outer.geometry.coordinates[0] : outer.geometry.coordinates.sort((a, b) => b[0].length - a[0].length)[0][0];
 const borderLines = landSegments(outerRing, neighbours);
+
+/* ---------- land.json: the outline of the land (Israel with Judea and Samaria), for the home-screen progress map ---------- */
+const landOutline = turf.simplify(turf.polygon([outerRing]), { tolerance: 0.003, highQuality: true });
+write('land.json', { ring: landOutline.geometry.coordinates[0] });
 const gazaLines = landSegments(gazaPoly.geometry.coordinates[0], [israel, country('EGY')]);
 const simplify = (coords) => turf.simplify(turf.lineString(coords), { tolerance: 0.0008, highQuality: true }).geometry.coordinates;
 write('borders.json', {
