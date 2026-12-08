@@ -1,4 +1,4 @@
-import { CheckCircle2, Search } from 'lucide-react';
+import { CheckCircle2, House, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { FlowHud } from '../components/FlowHud';
 import type { MapScene } from '../components/map/GameMap';
@@ -8,7 +8,7 @@ import { Button, Chip } from '../components/ui';
 import { sfx } from '../lib/audio';
 import { CATEGORIES, CATEGORY_ORDER } from '../lib/meta';
 import type { Progress } from '../lib/progress';
-import { ALL_LOCATIONS, getLocation } from '../lib/questions';
+import { ALL_LOCATIONS, CORE_LOCATIONS, getLocation, SETTLEMENTS } from '../lib/questions';
 import { useMapScene, useStage } from '../stage';
 import type { Category } from '../types';
 
@@ -19,7 +19,13 @@ export function AtlasFlow({ progress, onExit }: { progress: Progress; onExit: ()
   const [query, setQuery] = useState('');
   const { setView } = useStage();
 
-  const places = useMemo(() => ALL_LOCATIONS.filter((l) => cats.includes(l.category)), [cats]);
+  const [allSettlements, setAllSettlements] = useState(false);
+  const places = useMemo(() => {
+    const list = (allSettlements ? ALL_LOCATIONS : CORE_LOCATIONS).filter((l) => cats.includes(l.category));
+    // A locality found by search stays visible even when the full list is hidden.
+    const sel = selectedId ? getLocation(selectedId) : undefined;
+    return sel && !list.includes(sel) ? [...list, sel] : list;
+  }, [cats, allSettlements, selectedId]);
   const scene: MapScene = useMemo(
     () => ({ kind: 'places', places, style: 'dots', labels: false, selectedId, interactive: true }),
     [places, selectedId],
@@ -38,7 +44,10 @@ export function AtlasFlow({ progress, onExit }: { progress: Progress; onExit: ()
   const selected = selectedId ? getLocation(selectedId) : undefined;
   const matches = useMemo(() => {
     const q = query.trim();
-    return q ? ALL_LOCATIONS.filter((l) => l.name.includes(q)).slice(0, 8) : [];
+    if (!q) return [];
+    // Names that start with the query first ("כפר" → כפר סבא before …כפר).
+    const hits = ALL_LOCATIONS.filter((l) => l.name.includes(q));
+    return [...hits.filter((l) => l.name.startsWith(q)), ...hits.filter((l) => !l.name.startsWith(q))].slice(0, 8);
   }, [query]);
   const learnedCount = Object.keys(progress.places).length;
 
@@ -53,7 +62,7 @@ export function AtlasFlow({ progress, onExit }: { progress: Progress; onExit: ()
 
   return (
     <>
-      <FlowHud title="אטלס" meta={`${places.length} מקומות`} onClose={onExit} closeKind="back" closeLabel="חזרה למסלול" />
+      <FlowHud title="אטלס" meta={`${places.length.toLocaleString('he-IL')} מקומות`} onClose={onExit} closeKind="back" closeLabel="חזרה למסלול" />
       {selected ? (
         <Sheet
           resetKey={selected.id}
@@ -85,7 +94,7 @@ export function AtlasFlow({ progress, onExit }: { progress: Progress; onExit: ()
             <div>
               <h2 className="text-xl font-extrabold text-ink">עיון חופשי במפה</h2>
               <p className="text-sm text-ink/60">
-                הקישו על נקודה כדי לקרוא עליה · למדתם {learnedCount} מתוך {ALL_LOCATIONS.length}
+                הקישו על נקודה כדי לקרוא עליה · למדתם {learnedCount.toLocaleString('he-IL')} מתוך {ALL_LOCATIONS.length.toLocaleString('he-IL')}
               </p>
             </div>
           }
@@ -113,6 +122,12 @@ export function AtlasFlow({ progress, onExit }: { progress: Progress; onExit: ()
                     >
                       <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: CATEGORIES[m.category].color }} />
                       {m.name}
+                      {m.kind && (
+                        <span className="truncate text-xs font-normal text-ink/50">
+                          {m.kind}
+                          {m.council ? ` · ${m.council}` : ''}
+                        </span>
+                      )}
                     </button>
                   </li>
                 ))}
@@ -129,6 +144,17 @@ export function AtlasFlow({ progress, onExit }: { progress: Progress; onExit: ()
                   </Chip>
                 );
               })}
+              <Chip
+                active={allSettlements}
+                color="#4F6B3A"
+                onClick={() => {
+                  sfx.tap();
+                  setAllSettlements((v) => !v);
+                }}
+              >
+                <House size={14} aria-hidden style={allSettlements ? undefined : { color: '#4F6B3A' }} />
+                כל היישובים ({SETTLEMENTS.length.toLocaleString('he-IL')})
+              </Chip>
             </div>
           </div>
         </Sheet>

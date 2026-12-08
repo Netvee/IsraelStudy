@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
-import type L from 'leaflet';
+import { CircleMarker, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import L from 'leaflet';
 import { formatKm, midpoint } from '../../lib/geo';
 import { CATEGORIES, QUALITY_META } from '../../lib/meta';
 import type { Answer, LatLng, Location } from '../../types';
@@ -218,6 +218,9 @@ function LearnLayer({ current, others, anchor }: { current: Location; others: Lo
   );
 }
 
+/** Above this many dots a scene is drawn on canvas. */
+const MANY_DOTS = 250;
+
 function PlacesLayer({
   scene,
   onPinClick,
@@ -226,12 +229,39 @@ function PlacesLayer({
   onPinClick?: (id: string) => void;
 }) {
   const { places, style, labels, selectedId, interactive } = scene;
+  // Hundreds of localities: plain DOM markers get sluggish on phones, so draw them on one canvas.
+  const many = style === 'dots' && !labels && places.length > MANY_DOTS;
+  const renderer = useMemo(() => (many ? L.canvas({ padding: 0.3 }) : undefined), [many]);
+  const map = useMap();
+  const [zoom, setZoom] = useState(() => map.getZoom());
+  useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
+  // Pinheads at country scale, real dots once zoomed in.
+  const dotR = zoom <= 8 ? 2.2 : zoom <= 9 ? 3 : zoom <= 10 ? 4 : 5;
   return (
     <>
       {places.map((p) => {
         const color = CATEGORIES[p.category].color;
         const selected = p.id === selectedId;
         const handlers = interactive && onPinClick ? { click: () => onPinClick(p.id) } : undefined;
+        if (many && !selected) {
+          return (
+            <CircleMarker
+              key={p.id}
+              center={[p.lat, p.lng]}
+              radius={p.yishuv ? dotR : dotR + 1.5}
+              renderer={renderer}
+              interactive={!!handlers}
+              eventHandlers={handlers}
+              pathOptions={{ color: '#F7F0DE', weight: zoom <= 8 ? 0.6 : 1.2, fillColor: color, fillOpacity: 0.95 }}
+            >
+              {interactive && (
+                <Tooltip direction="top" offset={[0, -4]} className="eq-tooltip eq-tooltip--muted">
+                  {p.name}
+                </Tooltip>
+              )}
+            </CircleMarker>
+          );
+        }
         if (selected) {
           return (
             <Marker

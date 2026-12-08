@@ -1,7 +1,7 @@
 import type { Difficulty, LatLng, Location, RegionId } from '../types';
 import { haversineKm } from './geo';
 import { REGIONS } from './meta';
-import { ALL_LOCATIONS, getLocation } from './questions';
+import { CORE_LOCATIONS, getLocation, SETTLEMENTS } from './questions';
 
 /**
  * The learning path. Lessons are generated from locations.json, so a new place added to the
@@ -15,6 +15,8 @@ export interface Lesson {
   index: number;
   title: string;
   placeIds: string[];
+  /** Settlement track: the regional council (or "other localities") the lesson belongs to. */
+  group?: string;
 }
 
 export interface Unit {
@@ -22,6 +24,8 @@ export interface Unit {
   title: string;
   subtitle: string;
   lessons: Lesson[];
+  /** 'core' = the main path; 'settlements' = every locality in the country, in any order. */
+  track: 'core' | 'settlements';
 }
 
 /** Unit 1: the skeleton of the map – big cities and landmarks everyone should know first. */
@@ -70,6 +74,7 @@ function buildUnits(): Unit[] {
       id: FIRST_UNIT.id,
       title: FIRST_UNIT.title,
       subtitle: FIRST_UNIT.subtitle,
+      track: 'core',
       lessons: FIRST_UNIT.lessons.map((l, index) => ({
         id: `${FIRST_UNIT.id}-${index + 1}`,
         unitId: FIRST_UNIT.id,
@@ -82,7 +87,7 @@ function buildUnits(): Unit[] {
   const taken = new Set(units[0].lessons.flatMap((l) => l.placeIds));
 
   for (const { region, subtitle } of REGION_UNITS) {
-    const places = ALL_LOCATIONS.filter((l) => l.region === region && !taken.has(l.id));
+    const places = CORE_LOCATIONS.filter((l) => l.region === region && !taken.has(l.id));
     // Group by difficulty; a tiny tier (1–2 places) joins the next one instead of being its own lesson.
     const tiers: { level: Difficulty; places: Location[] }[] = ([1, 2, 3] as Difficulty[])
       .map((level) => ({
@@ -113,12 +118,73 @@ function buildUnits(): Unit[] {
         });
       });
     }
-    units.push({ id: region, title: REGIONS[region], subtitle, lessons });
+    units.push({ id: region, title: REGIONS[region], subtitle, lessons, track: 'core' });
   }
   return units;
 }
 
-export const UNITS: Unit[] = buildUnits();
+/* ---------------- The settlement track: every locality, council by council ---------------- */
+
+const SETTLEMENT_REGIONS: RegionId[] = [
+  'golan-galilee',
+  'coast-shephelah',
+  'jerusalem-judea-samaria',
+  'jordan-deadsea',
+  'negev-arava',
+];
+const OTHER_GROUP = 'ערים ויישובים נוספים';
+
+function buildSettlementUnits(): Unit[] {
+  return SETTLEMENT_REGIONS.map((region) => {
+    const unitId = `y-${region}`;
+    const groups = new Map<string, { key: string; title: string; short: string; places: Location[] }>();
+    for (const p of SETTLEMENTS) {
+      if (p.region !== region) continue;
+      const key = p.councilId ?? `${region}-other`;
+      const g = groups.get(key) ?? {
+        key,
+        title: p.council ? `מועצה אזורית ${p.council}` : OTHER_GROUP,
+        short: p.council ?? OTHER_GROUP,
+        places: [],
+      };
+      g.places.push(p);
+      groups.set(key, g);
+    }
+    // Councils from north to south; the towns outside a council come last.
+    const meanLat = (ps: Location[]) => ps.reduce((a, p) => a + p.lat, 0) / ps.length;
+    const ordered = [...groups.values()].sort((a, b) =>
+      a.title === OTHER_GROUP ? 1 : b.title === OTHER_GROUP ? -1 : meanLat(b.places) - meanLat(a.places),
+    );
+    const lessons: Lesson[] = [];
+    let count = 0;
+    for (const g of ordered) {
+      const chunks = chunkEvenly([...g.places].sort((a, b) => b.lat - a.lat), MAX_LESSON);
+      count += g.places.length;
+      chunks.forEach((chunk, k) => {
+        lessons.push({
+          id: `y-${g.key}-${k + 1}`,
+          unitId,
+          index: lessons.length,
+          // Short title for the lesson header (the council is named once, in the group heading).
+          title: chunks.length > 1 ? `${g.short} · חלק ${k + 1}` : g.short,
+          group: g.title,
+          placeIds: chunk.map((p) => p.id),
+        });
+      });
+    }
+    return {
+      id: unitId,
+      title: `יישובי ${REGIONS[region]}`,
+      subtitle: `${count} יישובים · ${ordered.filter((g) => g.title !== OTHER_GROUP).length} מועצות אזוריות ועוד`,
+      lessons,
+      track: 'settlements' as const,
+    };
+  });
+}
+
+export const CORE_UNITS: Unit[] = buildUnits();
+export const SETTLEMENT_UNITS: Unit[] = buildSettlementUnits();
+export const UNITS: Unit[] = [...CORE_UNITS, ...SETTLEMENT_UNITS];
 export const LESSONS: Lesson[] = UNITS.flatMap((u) => u.lessons);
 
 const LESSON_BY_ID = new Map(LESSONS.map((l) => [l.id, l]));
@@ -126,9 +192,13 @@ export const getLesson = (id: string) => LESSON_BY_ID.get(id);
 export const getUnit = (id: string) => UNITS.find((u) => u.id === id);
 export const lessonPlaces = (lesson: Lesson): Location[] => lesson.placeIds.map((id) => getLocation(id)!);
 
-/** Unit 1 is sequential; once it's done every region opens, each one sequential inside. */
+/**
+ * Unit 1 is sequential; once it's done every region opens, each one sequential inside.
+ * The settlement track opens with the regions too, and its lessons can be taken in any order.
+ */
 export function isLessonUnlocked(lesson: Lesson, done: ReadonlySet<string>): boolean {
   const unit = getUnit(lesson.unitId)!;
+  if (unit.track === 'settlements') return UNITS[0].lessons.every((l) => done.has(l.id));
   if (lesson.index > 0 && !done.has(unit.lessons[lesson.index - 1].id)) return false;
   if (unit.id === FIRST_UNIT.id) return true;
   return UNITS[0].lessons.every((l) => done.has(l.id));

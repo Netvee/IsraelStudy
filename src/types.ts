@@ -18,6 +18,13 @@ export interface Location {
   lat: number;
   lng: number;
   description: string;
+  /** Set on the ~1,200 localities of settlements.json (not on the hand-written places). */
+  yishuv?: boolean;
+  /** Type of locality in Hebrew: קיבוץ, מושב, יישוב קהילתי, עיר… */
+  kind?: string;
+  /** Regional council (name without the "מועצה אזורית" prefix) and its Wikidata id. */
+  council?: string;
+  councilId?: string;
 }
 
 export interface LatLng {

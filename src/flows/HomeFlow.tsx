@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Flame,
   GraduationCap,
+  House,
   Lock,
   Map as MapIcon,
   Play,
@@ -14,17 +15,27 @@ import {
   Trash2,
   Trophy,
 } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BrandHud } from '../components/FlowHud';
 import { MapLegend } from '../components/MapLegend';
 import type { MapScene } from '../components/map/GameMap';
 import { Sheet } from '../components/Sheet';
 import { Button, Ornament } from '../components/ui';
 import { sfx } from '../lib/audio';
-import { getUnit, isLessonUnlocked, LESSONS, nextLesson, UNITS, type Lesson, type Unit } from '../lib/curriculum';
+import {
+  CORE_UNITS,
+  getUnit,
+  isLessonUnlocked,
+  LESSONS,
+  nextLesson,
+  SETTLEMENT_UNITS,
+  UNITS,
+  type Lesson,
+  type Unit,
+} from '../lib/curriculum';
 import { hebrewNumeral } from '../lib/meta';
 import { currentStreak, dueIds, MASTERED_BOX, nextDue, type Progress } from '../lib/progress';
-import { ALL_LOCATIONS, getLocation } from '../lib/questions';
+import { ALL_LOCATIONS, getLocation, SETTLEMENTS } from '../lib/questions';
 import { useMapScene, useStage } from '../stage';
 
 interface HomeFlowProps {
@@ -90,7 +101,7 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
             <p className="text-sm text-ink/65">
               {firstTime
                 ? 'לומדים את הארץ בשיעורים קצרים, מתרגלים, חוזרים – ורק אז נבחנים'
-                : `למדתם ${learnedCount} מתוך ${ALL_LOCATIONS.length} מקומות`}
+                : `למדתם ${learnedCount.toLocaleString('he-IL')} מתוך ${ALL_LOCATIONS.length.toLocaleString('he-IL')} מקומות`}
             </p>
           </div>
         }
@@ -173,11 +184,35 @@ export function HomeFlow({ progress, onOpenLesson, onReview, onExam, onAtlas, on
           <div>
             <h3 className="eq-caps mb-2 text-xs font-bold text-terra">מסלול הלימוד</h3>
             <div className="space-y-2">
-              {UNITS.map((u, i) => (
+              {CORE_UNITS.map((u, i) => (
                 <UnitCard
                   key={u.id}
                   unit={u}
                   number={i + 1}
+                  done={done}
+                  open={openUnit === u.id}
+                  onToggle={() => setOpenUnit((cur) => (cur === u.id ? null : u.id))}
+                  onOpenLesson={(id) => {
+                    sfx.tap();
+                    onOpenLesson(id);
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Every locality in the country – a second, free-order track */}
+          <div>
+            <h3 className="eq-caps mb-0.5 text-xs font-bold text-terra">כל יישובי הארץ</h3>
+            <p className="mb-2 text-xs text-ink/60">
+              {SETTLEMENTS.length.toLocaleString('he-IL')} יישובים נוספים – קיבוצים, מושבים, יישובים וערים – מסודרים לפי
+              מועצות אזוריות. אפשר להתחיל מכל מועצה.
+            </p>
+            <div className="space-y-2">
+              {SETTLEMENT_UNITS.map((u) => (
+                <UnitCard
+                  key={u.id}
+                  unit={u}
                   done={done}
                   open={openUnit === u.id}
                   onToggle={() => setOpenUnit((cur) => (cur === u.id ? null : u.id))}
@@ -247,7 +282,8 @@ function UnitCard({
   onOpenLesson,
 }: {
   unit: Unit;
-  number: number;
+  /** Position in the main path; the settlement units have none. */
+  number?: number;
   done: ReadonlySet<string>;
   open: boolean;
   onToggle: () => void;
@@ -269,7 +305,15 @@ function UnitCard({
             all ? 'bg-olive text-white' : locked ? 'bg-ink/10 text-ink/40' : 'bg-sand text-ink'
           }`}
         >
-          {all ? <Check size={18} aria-hidden /> : locked ? <Lock size={15} aria-hidden /> : hebrewNumeral(number)}
+          {all ? (
+            <Check size={18} aria-hidden />
+          ) : locked ? (
+            <Lock size={15} aria-hidden />
+          ) : number ? (
+            hebrewNumeral(number)
+          ) : (
+            <House size={16} aria-hidden />
+          )}
         </span>
         <span className="min-w-0 flex-1">
           <span className={`block leading-tight font-extrabold ${locked ? 'text-ink/50' : 'text-ink'}`}>{unit.title}</span>
@@ -291,8 +335,13 @@ function UnitCard({
           {locked && (
             <li className="px-2 pb-1 text-xs text-ink/55">נפתח אחרי שמסיימים את „{UNITS[0].title}”.</li>
           )}
-          {unit.lessons.map((l) => (
-            <LessonRow key={l.id} lesson={l} done={done} onOpen={onOpenLesson} />
+          {unit.lessons.map((l, i) => (
+            <Fragment key={l.id}>
+              {l.group && l.group !== unit.lessons[i - 1]?.group && (
+                <li className="eq-caps px-2 pt-2 text-[11px] font-bold text-ink/50">{l.group}</li>
+              )}
+              <LessonRow lesson={l} done={done} onOpen={onOpenLesson} />
+            </Fragment>
           ))}
         </ol>
       )}
@@ -330,7 +379,7 @@ function LessonRow({
         <span className="min-w-0 flex-1">
           <span className="block text-sm leading-tight font-bold text-ink">
             <span className="sr-only">שיעור {globalIndex}: </span>
-            {lesson.title}
+            {lesson.group && lesson.title.includes(' · ') ? lesson.title.split(' · ').pop() : lesson.title}
           </span>
           <span className="block truncate text-xs text-ink/55">
             {lesson.placeIds.map((id) => getLocation(id)?.name).join(' · ')}

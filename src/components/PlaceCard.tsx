@@ -21,6 +21,9 @@ export function PlaceCard({
       <div className="mb-2.5 flex flex-wrap items-center gap-2">
         {showName && <h3 className="ml-1 text-xl font-bold text-ink">{loc.name}</h3>}
         <CategoryBadge category={loc.category} size="sm" />
+        {loc.kind && loc.kind !== 'עיר' && (
+          <span className="rounded-full px-2 py-0.5 text-xs font-semibold text-ink/75 ring-1 ring-ink/25">{loc.kind}</span>
+        )}
         <RegionTag region={loc.region} />
         <DifficultyDots level={loc.difficulty} />
       </div>

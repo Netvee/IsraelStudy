@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Circle, Pane, Polygon, Polyline } from 'react-leaflet';
 import type { Location } from '../../types';
 
@@ -38,13 +38,25 @@ function useLand() {
   return land;
 }
 
+/** One wash blob per ~5 km cell is enough – hundreds of overlapping blobs only cost frames. */
+function thin(places: Location[]): Location[] {
+  const seen = new Set<string>();
+  return places.filter((p) => {
+    const key = `${Math.round(p.lat / 0.045)}:${Math.round(p.lng / 0.054)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export function ProgressLayer({ places }: { places: Location[] }) {
   const land = useLand();
+  const blobs = useMemo(() => thin(places), [places]);
   return (
     <>
       {/* Soft edges: the pane is blurred and multiplied onto the relief, like a wash of paint. */}
       <Pane name="eq-wash" style={{ zIndex: 340, filter: 'blur(5px)', mixBlendMode: 'multiply' }}>
-        {places.map((p) => (
+        {blobs.map((p) => (
           <Circle
             key={p.id}
             center={[p.lat, p.lng]}
