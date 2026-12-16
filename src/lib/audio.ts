@@ -1,8 +1,7 @@
 /**
  * Sound module.
  *  - Sound effects are synthesised on the fly with the Web Audio API (no audio files).
- *  - Background music is an optional file at public/audio/bg-music.mp3, played in a soft loop.
- *    If the file is missing we detect it quietly and report it, without console errors.
+ *  - Background music: four original themes in public/audio/music/, crossfaded by app area.
  */
 
 type OscType = OscillatorType;
@@ -151,71 +150,132 @@ export const sfx = {
 };
 
 /* ---------------- Background music ---------------- */
-
-const MUSIC_URL = `${import.meta.env.BASE_URL}audio/bg-music.mp3`;
-const MUSIC_VOLUME = 0.22;
-
-let musicEl: HTMLAudioElement | null = null;
-let musicAvailable: boolean | null = null;
-let fadeTimer: number | undefined;
-
-/**
- * Checks once whether the music file exists. We only do this when the user turns music on,
- * so a missing file never causes a request (or a console error) on page load.
- * Dev servers answer unknown paths with index.html, so we also check the content type.
+/*
+ * One theme per part of the app (original chiptune, CC0 – see scripts/music/).
+ * Moving to another part crossfades to its theme, and each theme resumes where it left off.
+ * The files are streamed (HTMLAudioElement) but routed through Web Audio gain nodes,
+ * because iOS ignores element.volume – the gain node is what makes the fades work everywhere.
  */
-async function checkMusicAvailable(): Promise<boolean> {
-  if (musicAvailable !== null) return musicAvailable;
-  try {
-    const res = await fetch(MUSIC_URL, { method: 'HEAD', cache: 'no-store' });
-    const type = res.headers.get('content-type') ?? '';
-    musicAvailable = res.ok && !type.includes('text/html');
-  } catch {
-    musicAvailable = false;
-  }
-  return musicAvailable;
-}
 
-function fadeTo(target: number, ms: number, onDone?: () => void) {
-  if (!musicEl) return;
-  window.clearInterval(fadeTimer);
-  const el = musicEl;
-  const steps = 20;
-  const delta = (target - el.volume) / steps;
-  let i = 0;
-  fadeTimer = window.setInterval(() => {
-    i++;
-    el.volume = Math.min(1, Math.max(0, el.volume + delta));
-    if (i >= steps) {
-      window.clearInterval(fadeTimer);
-      el.volume = target;
-      onDone?.();
+export type MusicZone = 'home' | 'hills' | 'temple' | 'turbo';
+
+const beats = (bars: number, bpm: number) => (bars * 4 * 60) / bpm;
+const TRACKS: Record<MusicZone, { file: string; loop: number }> = {
+  home: { file: 'a-new-path.mp3', loop: beats(72, 124) },
+  hills: { file: 'hills-of-galilee.mp3', loop: beats(68, 120) },
+  temple: { file: 'temple-of-the-ancients.mp3', loop: beats(60, 96) },
+  turbo: { file: 'turbo-trail.mp3', loop: beats(72, 150) },
+};
+const MUSIC_VOLUME = 0.3;
+const CROSSFADE_S = 2.5;
+
+interface Channel {
+  el: HTMLAudioElement;
+  gain: GainNode | null;
+  loop: number;
+  stopTimer?: number;
+}
+const channels = new Map<MusicZone, Channel>();
+let musicOn = false;
+let zone: MusicZone = 'home';
+let loopTimer: number | undefined;
+
+function channel(z: MusicZone): Channel {
+  let ch = channels.get(z);
+  if (ch) return ch;
+  const el = new Audio(`${import.meta.env.BASE_URL}audio/music/${TRACKS[z].file}`);
+  el.preload = 'auto';
+  // Each file ends with a short copy of its own start, so jumping back by exactly one loop is seamless.
+  el.addEventListener('ended', () => {
+    el.currentTime = 0;
+    if (musicOn && z === zone) void el.play().catch(() => {});
+  });
+  const ac = getContext();
+  let gain: GainNode | null = null;
+  if (ac) {
+    try {
+      gain = ac.createGain();
+      gain.gain.value = 0;
+      ac.createMediaElementSource(el).connect(gain);
+      gain.connect(ac.destination);
+    } catch {
+      gain = null;
     }
-  }, ms / steps);
+  }
+  if (!gain) el.volume = 0;
+  ch = { el, gain, loop: TRACKS[z].loop };
+  channels.set(z, ch);
+  return ch;
 }
 
-export type MusicResult = 'playing' | 'stopped' | 'missing' | 'blocked';
+/** Fades a channel to `to` over `secs`; pauses it once silent so it keeps its place for next time. */
+function fade(ch: Channel, to: number, secs: number) {
+  const ac = ctx;
+  if (ch.gain && ac) {
+    const g = ch.gain.gain;
+    const now = ac.currentTime;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(g.value, now);
+    g.linearRampToValueAtTime(to, now + secs);
+  } else {
+    ch.el.volume = to;
+  }
+  window.clearTimeout(ch.stopTimer);
+  if (to === 0) ch.stopTimer = window.setTimeout(() => ch.el.pause(), secs * 1000 + 100);
+}
+
+function watchLoops() {
+  window.clearInterval(loopTimer);
+  loopTimer = window.setInterval(() => {
+    for (const ch of channels.values()) {
+      if (!ch.el.paused && ch.el.currentTime >= ch.loop) ch.el.currentTime -= ch.loop;
+    }
+  }, 150);
+}
+
+async function startZone(z: MusicZone, secs: number): Promise<boolean> {
+  const ch = channel(z);
+  try {
+    await ch.el.play();
+  } catch {
+    return false;
+  }
+  fade(ch, MUSIC_VOLUME, secs);
+  for (const [other, och] of channels) if (other !== z && !och.el.paused) fade(och, 0, secs);
+  watchLoops();
+  return true;
+}
+
+export type MusicResult = 'playing' | 'stopped' | 'blocked';
 
 export async function setMusicEnabled(enabled: boolean): Promise<MusicResult> {
   if (!enabled) {
-    if (musicEl && !musicEl.paused) fadeTo(0, 500, () => musicEl?.pause());
+    musicOn = false;
+    for (const ch of channels.values()) if (!ch.el.paused) fade(ch, 0, 0.6);
+    window.clearInterval(loopTimer);
     return 'stopped';
   }
-  if (!(await checkMusicAvailable())) return 'missing';
-  if (!musicEl) {
-    musicEl = new Audio(MUSIC_URL);
-    musicEl.loop = true;
-    musicEl.preload = 'auto';
-    musicEl.addEventListener('error', () => {
-      musicAvailable = false;
-    });
-  }
-  musicEl.volume = 0;
-  try {
-    await musicEl.play();
-    fadeTo(MUSIC_VOLUME, 1200);
-    return 'playing';
-  } catch {
-    return 'blocked';
-  }
+  getContext();
+  musicOn = true;
+  if (await startZone(zone, 1.5)) return 'playing';
+  musicOn = false;
+  return 'blocked';
+}
+
+/** Tells the music which part of the app is on screen; crossfades if that changes the theme. */
+export function setMusicZone(z: MusicZone) {
+  if (z === zone) return;
+  zone = z;
+  if (musicOn) void startZone(z, CROSSFADE_S);
+}
+
+// Don't keep playing from a phone's pocket: pause in the background, resume on return.
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (!musicOn) return;
+    const ch = channels.get(zone);
+    if (!ch) return;
+    if (document.hidden) ch.el.pause();
+    else void ch.el.play().catch(() => {});
+  });
 }

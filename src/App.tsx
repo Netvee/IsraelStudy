@@ -8,7 +8,8 @@ import { ExamFlow } from './flows/ExamFlow';
 import { HomeFlow } from './flows/HomeFlow';
 import { LessonFlow } from './flows/LessonFlow';
 import { ReviewFlow } from './flows/ReviewFlow';
-import { setMusicEnabled, setSfxEnabled, sfx, unlockAudio } from './lib/audio';
+import { setMusicEnabled, setMusicZone, setSfxEnabled, sfx, unlockAudio, type MusicZone } from './lib/audio';
+import { getLesson } from './lib/curriculum';
 import {
   completeLesson,
   demote,
@@ -38,6 +39,21 @@ type Route =
   | { kind: 'atlas' };
 
 let viewNonce = 0;
+
+const REGION_MUSIC: Record<string, MusicZone> = {
+  'golan-galilee': 'hills',
+  'coast-shephelah': 'hills',
+  'jerusalem-judea-samaria': 'temple',
+  'jordan-deadsea': 'temple',
+  'negev-arava': 'temple',
+};
+
+function musicZoneFor(route: Route): MusicZone {
+  if (route.kind === 'exam') return 'turbo';
+  if (route.kind !== 'lesson') return 'home';
+  const unitId = getLesson(route.lessonId)?.unitId ?? '';
+  return REGION_MUSIC[unitId.replace(/^y-/, '')] ?? 'home';
+}
 
 export default function App() {
   const [route, setRoute] = useState<Route>({ kind: 'home' });
@@ -98,6 +114,10 @@ export default function App() {
     return () => window.removeEventListener('pointerdown', unlock);
   }, []);
 
+  // Each part of the app has its own theme: the main theme at home, a regional one in lessons,
+  // and the fast one in the exam. Changing area crossfades between them.
+  useEffect(() => setMusicZone(musicZoneFor(route)), [route]);
+
   const toggleSfx = () => {
     const next = { ...audio, sfx: !audio.sfx };
     setAudio(next);
@@ -109,10 +129,6 @@ export default function App() {
   const toggleMusic = async () => {
     const want = !audio.music;
     const result = await setMusicEnabled(want);
-    if (result === 'missing') {
-      setToast('לא נמצא קובץ מוזיקה. הוסיפו את הקובץ public/audio/bg-music.mp3 כדי להפעיל מוזיקת רקע.');
-      return;
-    }
     if (result === 'blocked') {
       setToast('הדפדפן חסם את הניגון. נסו שוב.');
       return;
